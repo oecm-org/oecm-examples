@@ -1,0 +1,116 @@
+// What the events of each topic say, in the notation of fields.ts.
+
+import type { Fields } from './fields.ts';
+
+export const EVENTS: Readonly<Record<string, Fields>> = {
+  'review-events': {
+    reviewId: 'string',
+    productId: 'uuid',
+    customerId: 'uuid',
+    rating: 'integer',
+    status: 'published|hidden',
+  },
+  'product-view-events': {
+    productId: 'uuid',
+    sessionId: 'string',
+    'customerId?': 'uuid',
+    source: 'search|recommendation|category|link',
+  },
+  'product-events': {
+    productId: 'uuid',
+    change: 'created|updated|withdrawn',
+    name: 'string',
+    categoryId: 'uuid',
+    skus: 'string[]',
+  },
+  'category-events': {
+    categoryId: 'uuid',
+    change: 'created|renamed|moved|removed',
+    name: 'string',
+    'parentId?': 'uuid',
+  },
+  'search-events': {
+    searchId: 'uuid',
+    query: 'string',
+    language: 'string',
+    results: 'integer',
+    'customerId?': 'uuid',
+  },
+  'price-events': {
+    sku: 'string',
+    sellerId: 'uuid',
+    currency: 'currency',
+    'oldAmount?': 'money',
+    newAmount: 'money',
+    validFrom: 'date-time',
+  },
+  'checkout-events': {
+    checkoutId: 'uuid',
+    'customerId?': 'uuid',
+    total: 'money',
+    currency: 'currency',
+    lastStep: 'address|delivery|payment',
+  },
+  'order-events': {
+    orderId: 'uuid',
+    number: 'string',
+    customerId: 'uuid',
+    total: 'money',
+    currency: 'currency',
+    lines: [{ sku: 'string', sellerId: 'uuid', quantity: 'integer', unitPrice: 'money' }],
+  },
+  'return-events': {
+    returnId: 'uuid',
+    orderId: 'uuid',
+    customerId: 'uuid',
+    items: [{ sku: 'string', quantity: 'integer' }],
+  },
+  'payment-events': {
+    paymentId: 'uuid',
+    orderId: 'uuid',
+    amount: 'money',
+    currency: 'currency',
+    method: 'card|wallet|bank-transfer',
+  },
+  'stock-events': {
+    sku: 'string',
+    warehouseId: 'string',
+    available: 'integer',
+    reason: 'received|reserved|released|counted',
+  },
+  'fulfilment-events': {
+    parcelId: 'string',
+    orderId: 'uuid',
+    warehouseId: 'string',
+    weightGrams: 'integer',
+    items: [{ sku: 'string', quantity: 'integer' }],
+  },
+  'shipment-events': {
+    shipmentId: 'uuid',
+    orderId: 'uuid',
+    carrier: 'string',
+    trackingNumber: 'string',
+    deliveredAt: 'date-time',
+    'signedBy?': 'string',
+  },
+  'account-events': {
+    accountId: 'uuid',
+    language: 'string',
+    channel: 'web|app|customer-care',
+  },
+  'seller-events': {
+    listingId: 'uuid',
+    sellerId: 'uuid',
+    sku: 'string',
+    price: 'money',
+    currency: 'currency',
+    condition: 'new|refurbished|used',
+  },
+  'ticket-events': {
+    ticketId: 'uuid',
+    customerId: 'uuid',
+    'orderId?': 'uuid',
+    outcome: 'solved|withdrawn|duplicate',
+    minutesOpen: 'integer',
+  },
+};

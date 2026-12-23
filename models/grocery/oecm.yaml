@@ -100,6 +100,8 @@ components:
       - source: catalog-head
     documentation:
       - document: catalog-openapi
+      - document: catalog-graphql
+        label: Query API (GraphQL)
     kind: service
     technologies:
       - name: Java
@@ -507,6 +509,16 @@ interactions:
     documentation:
       - document: catalog-openapi
         operationId: listProducts
+  app-opens-product:
+    source: mobile-app
+    target: api-gateway
+    name: Open a product
+    description: The app asks for the product, its aisle and similar ones at once.
+    protocol: graphql
+    pattern: request-response
+    documentation:
+      - document: catalog-graphql
+        label: product
   web-places-order:
     source: web-shop
     target: api-gateway
@@ -545,6 +557,14 @@ interactions:
         operationId: listProducts
       - document: catalog-openapi
         operationId: getProduct
+  gateway-routes-queries:
+    source: api-gateway
+    target: catalog-service
+    name: Route product queries
+    protocol: graphql
+    pattern: request-response
+    documentation:
+      - document: catalog-graphql
   gateway-routes-orders:
     source: api-gateway
     target: order-service
@@ -730,8 +750,75 @@ documents:
             properties:
               sku: { type: string }
               name: { type: string }
+              description: { type: string }
               categoryId: { type: integer }
               priceCents: { type: integer, minimum: 0 }
+              unit: { type: string, enum: [piece, kilogram, liter] }
+              allergens:
+                type: array
+                items: { type: string, enum: [egg, fish, gluten, milk, nuts, soy] }
+  catalog-graphql:
+    name: Catalog query API (GraphQL)
+    format: graphql
+    version: 1.0.0
+    mediaType: application/graphql
+    content: |
+      """
+      Products as the mobile app shows them, with everything of a screen in one answer. Fictional; part
+      of the OECM examples.
+      """
+      type Query {
+        "One product; null when the shop does not have it."
+        product(sku: ID!): Product
+
+        "The products whose name or description has the words."
+        search(words: String!, filter: ProductFilter, first: Int = 20): [Product!]!
+
+        "The aisles of the shop."
+        categories: [Category!]!
+      }
+
+      type Product {
+        sku: ID!
+        name: String!
+        description: String
+        category: Category!
+        "The price in cents, for the unit."
+        priceCents: Int!
+        unit: Unit!
+        "What the shopper has to know before eating it."
+        allergens: [Allergen!]!
+        "Other products of its aisle."
+        similar(first: Int = 4): [Product!]!
+      }
+
+      "An aisle of the shop, such as Bakery."
+      type Category {
+        id: ID!
+        name: String!
+        products(filter: ProductFilter, first: Int = 20): [Product!]!
+      }
+
+      "What the price is for."
+      enum Unit {
+        PIECE
+        KILOGRAM
+        LITER
+      }
+
+      enum Allergen {
+        EGG
+        FISH
+        GLUTEN
+        MILK
+        NUTS
+        SOY
+      }
+
+      input ProductFilter {
+        priceUpToCents: Int
+        without: [Allergen!]
+      }
   inventory-grpc:
     name: Inventory API (gRPC)
     format: protobuf
@@ -970,12 +1057,23 @@ dataSnapshots:
           - name: name
             type: text
             nullable: false
+          - name: description
+            type: text
+            nullable: true
           - name: category_id
             type: integer
             nullable: false
           - name: price_cents
             type: integer
             nullable: false
+          - name: unit
+            type: text
+            nullable: false
+            default: piece
+          - name: allergens
+            type: text[]
+            nullable: false
+            defaultExpression: "'{}'"
         primaryKey:
           columns:
             - product_id

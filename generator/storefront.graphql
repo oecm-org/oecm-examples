@@ -1,0 +1,280 @@
+"What the shop and the apps show, one query for each page."
+type Query {
+  "The first page that a visitor sees."
+  homePage(language: String = "en"): HomePage!
+
+  "A product with its offers and reviews."
+  productPage(productId: ID!, currency: Currency = EUR): ProductPage
+
+  "The visitor's basket, with what it would cost now."
+  basketPage(basketId: ID!): BasketPage
+
+  "An order of the customer who is signed in, and where it is."
+  orderPage(orderId: ID!): OrderPage
+
+  "Products for the words of a visitor."
+  search(input: SearchInput!, first: Int = 24, after: String): ProductConnection!
+
+  "What completes the first letters of a search."
+  suggestions(prefix: String!, first: Int = 8): [Suggestion!]!
+}
+
+type Mutation {
+  "Puts a variant of a product in the basket."
+  addToBasket(input: AddToBasketInput!): AddToBasketPayload!
+
+  "Starts to buy the basket."
+  startCheckout(basketId: ID!): StartCheckoutPayload!
+}
+
+"A day and a time with its offset, such as 2026-10-20T09:30:00Z."
+scalar DateTime
+
+"An exact decimal number, such as 19.90."
+scalar Decimal
+
+"The address of a picture or a page."
+scalar Url
+
+enum Currency {
+  EUR
+  GBP
+  SEK
+}
+
+type Money {
+  amount: Decimal!
+  currency: Currency!
+}
+
+"Everything with an id of its own."
+interface Node {
+  id: ID!
+}
+
+type HomePage {
+  banners: [Banner!]!
+  "The categories at the top of the tree."
+  categories: [Category!]!
+  recommendations: [Product!]!
+}
+
+type Banner implements Node {
+  id: ID!
+  headline: String!
+  image: Url!
+  "Where a click leads."
+  target: BannerTarget!
+}
+
+"What a banner can lead to."
+union BannerTarget = Product | Category | Promotion
+
+type Category implements Node {
+  id: ID!
+  name: String!
+  parent: Category
+  children: [Category!]!
+  products(first: Int = 24, after: String): ProductConnection!
+}
+
+type Promotion implements Node {
+  id: ID!
+  name: String!
+  endsAt: DateTime!
+}
+
+type ProductPage {
+  product: Product!
+  reviews(first: Int = 10): [Review!]!
+  similar: [Product!]!
+}
+
+type Product implements Node {
+  id: ID!
+  name: String!
+  description: String
+  brand: Brand
+  category: Category!
+  images: [Url!]!
+  variants: [Variant!]!
+  "The average of the reviews, from 1 to 5."
+  rating: Float
+  "The lowest price of its offers."
+  priceFrom: Money
+}
+
+type Brand implements Node {
+  id: ID!
+  name: String!
+  logo: Url
+}
+
+"One size and color of a product."
+type Variant {
+  sku: ID!
+  size: String
+  color: String
+  offers: [Offer!]!
+}
+
+"What one seller asks for a variant."
+type Offer {
+  seller: Seller!
+  price: Money!
+  "The lowest price of the last 30 days, when the price went down."
+  priceBefore: Money
+  availability: Availability!
+}
+
+enum Availability {
+  IN_STOCK
+  LAST_ITEMS
+  SOLD_OUT
+}
+
+type Seller implements Node {
+  id: ID!
+  shopName: String!
+  rating: Float
+}
+
+type Review implements Node {
+  id: ID!
+  author: String!
+  rating: Int!
+  title: String
+  text: String
+  createdAt: DateTime!
+}
+
+type BasketPage {
+  basket: Basket!
+  promotions: [Promotion!]!
+  deliveryOptions: [DeliveryOption!]!
+}
+
+type Basket implements Node {
+  id: ID!
+  items: [BasketItem!]!
+  total: Money!
+}
+
+type BasketItem {
+  product: Product!
+  variant: Variant!
+  offer: Offer!
+  quantity: Int!
+}
+
+type DeliveryOption {
+  id: ID!
+  name: String!
+  price: Money!
+  arrivesBy: DateTime!
+}
+
+type OrderPage {
+  order: Order!
+  shipments: [Shipment!]!
+}
+
+type Order implements Node {
+  id: ID!
+  number: String!
+  status: OrderStatus!
+  lines: [OrderLine!]!
+  total: Money!
+  placedAt: DateTime!
+}
+
+enum OrderStatus {
+  PLACED
+  PICKING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+type OrderLine {
+  product: Product!
+  seller: Seller!
+  quantity: Int!
+  unitPrice: Money!
+}
+
+type Shipment implements Node {
+  id: ID!
+  carrier: String!
+  trackingNumber: String
+  events: [TrackingEvent!]!
+}
+
+type TrackingEvent {
+  description: String!
+  location: String
+  occurredAt: DateTime!
+}
+
+input SearchInput {
+  text: String!
+  categoryId: ID
+  brandIds: [ID!]
+  priceUpTo: Decimal
+  sort: SearchOrder = RELEVANCE
+}
+
+enum SearchOrder {
+  RELEVANCE
+  PRICE_UP
+  PRICE_DOWN
+  NEWEST
+}
+
+type ProductConnection {
+  total: Int!
+  nodes: [Product!]!
+  facets: [Facet!]!
+  "Pass it as after for the next products."
+  endCursor: String
+}
+
+"A way to narrow a search, with how many products each value has."
+type Facet {
+  field: String!
+  values: [FacetValue!]!
+}
+
+type FacetValue {
+  value: String!
+  count: Int!
+}
+
+type Suggestion {
+  text: String!
+  category: Category
+}
+
+input AddToBasketInput {
+  "Without it, a new basket is made."
+  basketId: ID
+  sku: ID!
+  sellerId: ID!
+  quantity: Int = 1
+}
+
+type AddToBasketPayload {
+  basket: Basket
+  problem: BasketProblem
+}
+
+enum BasketProblem {
+  SOLD_OUT
+  TOO_MANY
+}
+
+type StartCheckoutPayload {
+  checkoutId: ID!
+  "Where the customer pays."
+  url: Url!
+}

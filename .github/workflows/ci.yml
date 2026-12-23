@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Models, contracts and generator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # The version of oecm-tools that the models are checked with; move it on when a new one is out.
+      - uses: actions/checkout@v7
+        with:
+          repository: apostx/oecm-tools
+          ref: 0825fbe7d4622eb8c966fb90464600bb3c731504 # 1.1.0
+          path: oecm-tools
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            oecm-tools/package-lock.json
+      - run: npm ci
+      - run: npm ci --omit=dev --ignore-scripts
+        working-directory: oecm-tools
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test

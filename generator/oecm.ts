@@ -22,7 +22,15 @@ export interface Model {
   dataStores: Record<string, { engine: string; provider: string }>;
   tables: Record<string, Table>;
   sources: Record<string, unknown>;
+  views: Record<string, View>;
 }
+
+/** A diagram for tools that need to be told what to draw. */
+export type View = { name: string; description: string } & (
+  | { kind: 'landscape'; include: { elements: string[] } }
+  | { kind: 'dynamic'; flow: string }
+  | { kind: 'deployment'; environment: string }
+);
 
 export interface Component {
   name: string;
@@ -99,9 +107,39 @@ export interface Document {
   content: string;
 }
 
-export interface Table {
+export interface Table extends Structure {
   store: string;
   name: string;
   kind: string;
   description: string;
+}
+
+export interface Structure {
+  columns?: Column[] | undefined;
+  primaryKey?: { columns: string[] } | undefined;
+  uniqueKeys?: { name: string; columns: string[] }[] | undefined;
+  indexes?: { name: string; columns: (string | { column: string; order: 'desc' })[] }[] | undefined;
+  relations?:
+    | {
+        name?: string;
+        columns: string[];
+        table: string;
+        targetColumns: string[];
+        enforced?: boolean;
+      }[]
+    | undefined;
+}
+
+export interface Column {
+  name: string;
+  type: string;
+  description?: string | undefined;
+  nullable: boolean;
+  unique?: boolean | undefined;
+  autoIncrement?: boolean | undefined;
+  default?: string | number | boolean | undefined;
+  defaultExpression?: string | undefined;
+  checks?: { expression: string }[] | undefined;
+  fields?: Column[] | undefined;
+  items?: { type: string; fields: Column[] | undefined } | undefined;
 }

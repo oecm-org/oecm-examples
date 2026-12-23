@@ -310,6 +310,8 @@ components:
         label: Read API
       - document: wallet-funds-grpc
         label: Funds API (gRPC)
+      - document: wallet-activity-graphql
+        label: Activity API (GraphQL)
     kind: service
     system: money-movement
     technologies:
@@ -323,6 +325,7 @@ components:
       - Open wallets in new currencies
       - Reserve and release funds for transfers
       - Apply balance changes exactly once
+      - Tell customers what changed their balances
     codenames:
       - purse
   transfer-service:
@@ -778,6 +781,16 @@ interactions:
     documentation:
       - document: public-api-openapi
         operationId: listWallets
+  web-wallet-browses-activity:
+    source: web-wallet
+    target: api-gateway
+    name: Browse activity
+    description: One query for each page, with only the fields that the page shows.
+    protocol: graphql
+    pattern: request-response
+    documentation:
+      - document: wallet-activity-graphql
+        label: wallets and activity
   web-wallet-requests-quote:
     source: web-wallet
     target: api-gateway
@@ -832,6 +845,15 @@ interactions:
     documentation:
       - document: wallet-api
         operationId: listCustomerWallets
+  gateway-routes-activity:
+    source: api-gateway
+    target: wallet-service
+    name: Browse activity
+    protocol: graphql
+    pattern: request-response
+    documentation:
+      - document: wallet-activity-graphql
+        label: wallets and activity
   gateway-routes-quote:
     source: api-gateway
     target: fx-quote-service
@@ -923,6 +945,17 @@ interactions:
         mode: read-write
       - table: balances-table
         mode: read-write
+  wallet-reads-movements:
+    source: wallet-service
+    target: wallet-db
+    name: Read money movements
+    protocol: sql
+    pattern: request-response
+    dataAccess:
+      - table: transfers-table
+        mode: read
+      - table: top-ups-table
+        mode: read
   transfer-charges-card:
     source: transfer-service
     target: payment-provider
@@ -1976,6 +2009,131 @@ documents:
 
       message ReleaseFundsRequest {
         string reservation_id = 1;
+      }
+    citations:
+      - source: wallet-platform-head
+  wallet-activity-graphql:
+    name: Wallet activity API (GraphQL)
+    format: graphql
+    version: 1.1.0
+    mediaType: application/graphql
+    content: |
+      """
+      What a customer sees in the web wallet: the wallets and what changed their balances. It only
+      reads; money moves through the public API. Fictional; part of the OECM examples.
+      """
+      type Query {
+        "The wallets of the customer who is signed in, one for each currency."
+        wallets: [Wallet!]!
+
+        "One wallet; null when it is not the customer's."
+        wallet(id: ID!): Wallet
+
+        "Top-ups, transfers and refunds of all wallets, the newest first."
+        activity(filter: ActivityFilter, first: Int = 20, after: String): ActivityConnection!
+      }
+
+      "A day and a time with its offset, such as 2026-10-11T09:00:00Z."
+      scalar DateTime
+
+      "An exact decimal number, such as 12.50."
+      scalar Decimal
+
+      "An amount in a currency of ISO 4217."
+      type Money {
+        amount: Decimal!
+        currency: String!
+      }
+
+      "The money of a customer in one currency."
+      type Wallet {
+        id: ID!
+        "What the customer can spend now."
+        available: Money!
+        "What is held for transfers that are not finished."
+        reserved: Money!
+        openedAt: DateTime!
+        activity(filter: ActivityFilter, first: Int = 20, after: String): ActivityConnection!
+      }
+
+      "Money that came into a wallet or left it."
+      interface MoneyMovement {
+        id: ID!
+        status: MovementStatus!
+        amount: Money!
+        startedAt: DateTime!
+      }
+
+      "Money that a customer added from a card."
+      type TopUp implements MoneyMovement {
+        id: ID!
+        status: MovementStatus!
+        amount: Money!
+        startedAt: DateTime!
+        wallet: Wallet!
+        "The refund of the top-up, when the customer took it back."
+        refund: Refund
+      }
+
+      "Money sent from one wallet to another."
+      type Transfer implements MoneyMovement {
+        id: ID!
+        status: MovementStatus!
+        amount: Money!
+        startedAt: DateTime!
+        direction: Direction!
+        "The wallet at the other end."
+        otherWalletId: ID!
+        "The exchange quote, when the wallets have different currencies."
+        quoteId: ID
+        rejectionReason: RejectionReason
+      }
+
+      "Money of a top-up that went back to the card."
+      type Refund implements MoneyMovement {
+        id: ID!
+        status: MovementStatus!
+        amount: Money!
+        startedAt: DateTime!
+        topUp: TopUp!
+      }
+
+      enum MovementStatus {
+        PENDING
+        COMPLETED
+        REJECTED
+        FAILED
+        REFUNDED
+      }
+
+      enum MovementKind {
+        TOP_UP
+        TRANSFER
+        REFUND
+      }
+
+      enum Direction {
+        IN
+        OUT
+      }
+
+      enum RejectionReason {
+        NOT_ENOUGH_MONEY
+        RISK_TOO_HIGH
+        QUOTE_EXPIRED
+      }
+
+      input ActivityFilter {
+        kinds: [MovementKind!]
+        statuses: [MovementStatus!]
+        from: DateTime
+        until: DateTime
+      }
+
+      type ActivityConnection {
+        nodes: [MoneyMovement!]!
+        "Pass it as after for the next movements; null at the end."
+        endCursor: String
       }
     citations:
       - source: wallet-platform-head

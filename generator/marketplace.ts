@@ -1,6 +1,15 @@
 // Builds the marketplace from its facts: the calls inside and between the domains, what every
 // domain has besides its own parts, contracts, data, deployments and flows. The same every time.
 
+import { keyOf, structureOf } from './columns.ts';
+import {
+  asyncApi,
+  channelOf,
+  messageOf,
+  openApi,
+  STOREFRONT_FIELDS,
+  storefrontGraphql,
+} from './contracts.ts';
 import { DOMAINS, MARKS, OUTSIDE, type DomainSpec, type StoreSpec } from './domains.ts';
 import { marketplaceFlows } from './flows.ts';
 import type {
@@ -12,6 +21,8 @@ import type {
   Resource,
   Table,
 } from './oecm.ts';
+import { backOfficeOperations, OPERATIONS } from './operations.ts';
+import { TABLES } from './tables.ts';
 import { TERMS } from './terms.ts';
 import { camel, seeded, slug, words } from './text.ts';
 
@@ -26,7 +37,7 @@ export function marketplace(): Model {
     id: 'marketplace-demo',
     name: 'Online marketplace (demo)',
     description:
-      'A fictional online marketplace where many sellers sell to customers on the web and in mobile apps. Eleven domains, from the storefront and the catalog to payments, fulfilment and shipping, talk over APIs and an event bus; most of it runs in one cloud account, the warehouses on premises. Large enough to show how a tool copes with a couple of hundred components.',
+      'A fictional online marketplace where many sellers sell to customers on the web and in mobile apps. Twelve domains, from the storefront and the catalog to payments, fulfilment and shipping, talk over APIs and an event bus; most of it runs in one cloud account, the warehouses on premises. Large enough to show how a tool copes with a couple of hundred components.',
     revision: '2026-10-20',
     generator: { name: 'oecm-examples marketplace generator' },
     topics: Object.fromEntries(topics.map((name) => [topicId(name), { name }])),
@@ -78,6 +89,7 @@ export function marketplace(): Model {
         },
       ]),
     ),
+    views: views(components, interactions, flows),
   };
 }
 
@@ -409,140 +421,159 @@ function protocolOf(engine: string, kind: string | undefined): string {
 }
 
 /**
- * Contracts: an OpenAPI document for most services and every back office, with every call they
- * receive as an operation. A few services stay without one: their repositories were not read, and
- * they are known from the calls made to them.
+ * Contracts: an OpenAPI document for most services and every back office, the GraphQL schema of the
+ * storefront, and the events of each domain. A few services stay without one: their repositories
+ * were not read, and they are known from the calls made to them.
  */
 function contracts(
   components: Record<string, Component>,
   interactions: Record<string, Interaction>,
 ): Record<string, Document> {
   const documents: Record<string, Document> = {};
-  const services = [
-    ...DOMAINS.flatMap((domain) => domain.services.map(([id]) => id)),
-    ...DOMAINS.map((domain) => extrasOf(domain).api),
-  ];
-  services.forEach((service, index) => {
-    const component = components[service]!;
-    if (index % 6 === 5 && !service.endsWith('-back-office-api')) {
-      component.coverage = {
-        level: 'partial',
-        note: 'Known from the calls made to it; its repository was not read.',
-      };
-      return;
+  const talks = Object.values(interactions);
+  const calls = talks.filter(({ pattern }) => pattern === 'request-response');
+
+  const graphql = 'storefront-graphql';
+  documents[graphql] = storefrontGraphql();
+  for (const id of ['storefront-gateway', 'storefront-api']) {
+    components[id]!.documentation = [{ document: graphql }];
+    for (const item of calls.filter(({ target }) => target === id)) {
+      item.protocol = 'graphql';
+      const field = STOREFRONT_FIELDS[item.name];
+      if (!field) throw new Error(`The storefront does not answer "${item.name}"`);
+      item.documentation = [{ document: graphql, label: field }];
     }
-    const incoming = Object.values(interactions).filter(
-      ({ target, pattern }) => target === service && pattern === 'request-response',
-    );
-    if (incoming.length === 0) return;
+  }
+
+  const describe = (service: string, operations: Readonly<Record<string, string>>): void => {
+    const component = components[service]!;
     const document = `${service}-api`;
-    for (const item of incoming) item.documentation = [{ document, operationId: camel(item.name) }];
+    for (const item of calls.filter(({ target }) => target === service)) {
+      if (!operations[item.name]) throw new Error(`${service} does not offer "${item.name}"`);
+      item.documentation = [{ document, operationId: camel(item.name) }];
+    }
     component.documentation = [{ document }];
-    documents[document] = openApi(component.name, [...new Set(incoming.map(({ name }) => name))]);
-  });
+    documents[document] = openApi(component.name, component.summary, operations);
+  };
+  for (const domain of DOMAINS) {
+    for (const [service] of domain.services) {
+      const operations = OPERATIONS[service];
+      if (operations) describe(service, operations);
+      else if (service !== 'storefront-api')
+        components[service]!.coverage = {
+          level: 'partial',
+          note: 'Known from the calls made to it; its repository was not read.',
+        };
+    }
+    describe(extrasOf(domain).api, backOfficeOperations(domain.name.toLowerCase()));
+
+    if (domain.topics.length === 0) continue;
+    const document = `${domain.id}-events-contract`;
+    documents[document] = asyncApi(domain);
+    for (const [topic, , , event] of domain.topics) {
+      const channel = channelOf(topic);
+      components[topic]!.documentation = [{ document, channel }];
+      for (const item of talks.filter(({ source, target }) => source === topic || target === topic))
+        item.documentation = [{ document, channel, message: messageOf(event) }];
+    }
+  }
   return documents;
 }
 
-/** An OpenAPI document with one operation for each name, its method and path read from it. */
-function openApi(serviceName: string, operations: string[]): Document {
-  const paths: Record<string, Record<string, unknown>> = {};
-  for (const operation of operations) {
-    const [verb = '', ...rest] = operation.split(' ');
-    const object = slug(rest.join(' ') || 'item');
-    const method =
-      /^(Get|List|Search|Look|Fetch|Check|Validate|Rank|Select|Calculate|Convert|Choose|Score|Plan|Split)$/.test(
-        verb,
-      )
-        ? 'get'
-        : /^(Update|Change|Hide|Approve|Confirm)$/.test(verb)
-          ? 'put'
-          : /^(Remove|Cancel|Release|Delete)$/.test(verb)
-            ? 'delete'
-            : 'post';
-    const path = `/${object}${method === 'post' && !/^(Start|Create|Register|Add|Upload)$/.test(verb) ? `/${slug(verb)}` : method === 'get' && /^(List|Search)$/.test(verb) ? '' : method === 'post' ? '' : '/{id}'}`;
-    paths[path] = {
-      ...(paths[path] ?? {}),
-      [method]: {
-        operationId: camel(operation),
-        summary: operation,
-        ...(path.includes('{id}')
-          ? { parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }] }
-          : {}),
-        ...(method === 'post' || method === 'put'
-          ? {
-              requestBody: {
-                content: {
-                  'application/json': { schema: { $ref: '#/components/schemas/Resource' } },
-                },
-              },
-            }
-          : {}),
-        responses: {
-          '200': {
-            description: 'Done.',
-            content: { 'application/json': { schema: { $ref: '#/components/schemas/Resource' } } },
-          },
-          '404': { description: 'Not found.' },
-        },
-      },
-    };
-  }
-  // "Storefront API" is the name of its own API already.
-  const title = /\bAPI$/.test(serviceName) ? serviceName : `${serviceName} API`;
-  return {
-    name: title,
-    format: 'openapi',
-    formatVersion: '3.1.0',
-    version: '1.0.0',
-    mediaType: 'application/json',
-    content: JSON.stringify({
-      openapi: '3.1.0',
-      info: { title, version: '1.0.0' },
-      paths,
-      components: {
-        schemas: {
-          Resource: {
-            type: 'object',
-            required: ['id'],
-            properties: {
-              id: { type: 'string' },
-              status: { type: 'string' },
-              updatedAt: { type: 'string', format: 'date-time' },
-            },
-          },
-        },
-      },
-    }),
-  };
-}
-
-/** The structure of each store: its tables. */
+/** The structure of each store: its tables, with their columns, keys and relations. */
 function data(): Pick<Model, 'dataStores' | 'tables'> {
   const stores = DOMAINS.flatMap((domain): StoreSpec[] => [
     ...domain.stores,
     [extrasOf(domain).audit, '', 'PostgreSQL', '', ['audit_entries']],
   ]);
-  const structureOf = (store: string): string => `${store}-structure`;
+  const specOf = (table: string) => {
+    const spec = TABLES[table];
+    if (!spec) throw new Error(`The table ${table} is not described`);
+    return spec;
+  };
+  const storeIdOf = (store: string): string => `${store}-structure`;
   return {
     dataStores: Object.fromEntries(
       stores.map(([id, , engine]) => [
-        structureOf(id),
+        storeIdOf(id),
         { engine: engine.toLowerCase(), provider: id },
       ]),
     ),
     tables: Object.fromEntries(
-      stores.flatMap(([id, , engine, , tables]) =>
-        tables.map((table): [string, Table] => [
-          `${id}-${slug(table)}`,
+      stores.flatMap(([id, , engine, , tables]) => {
+        const tableIdOf = (table: string): string => `${id}-${slug(table)}`;
+        return tables.map((table): [string, Table] => [
+          tableIdOf(table),
           {
-            store: structureOf(id),
+            store: storeIdOf(id),
             name: table,
             kind: engine === 'S3' ? 'bucket' : engine === 'Redis' ? 'key-space' : 'table',
-            description: `The ${words(table)} of the ${words(id)}.`,
+            description: specOf(table).about,
+            ...structureOf(
+              table,
+              specOf(table),
+              tableIdOf,
+              (other) => keyOf(specOf(other)),
+              engine === 'PostgreSQL' || engine === 'Oracle',
+            ),
           },
-        ]),
-      ),
+        ]);
+      }),
     ),
+  };
+}
+
+/**
+ * The views of tools that need to be told what to draw: a couple of hundred components in one
+ * picture would be too many, so each domain has its own, and so have the systems of others.
+ */
+function views(
+  components: Record<string, Component>,
+  interactions: Record<string, Interaction>,
+  flows: Model['flows'],
+): Model['views'] {
+  const others = OUTSIDE.map(([id]) => id).filter((id) => !MARKS[id]?.peripheral);
+  /** A landscape shows whole systems: the event bus for its topics, a back office for its parts. */
+  const whole = (ids: string[]): string[] => [
+    ...new Set(ids.map((id) => components[id]?.system ?? components[id]?.parent ?? id)),
+  ];
+  const callers = Object.values(interactions)
+    .filter(({ target }) => others.includes(target))
+    .map(({ source }) => source);
+  return {
+    ...Object.fromEntries(
+      DOMAINS.map(({ id, name, description }) => [
+        `${id}-view`,
+        {
+          name,
+          description,
+          kind: 'landscape',
+          include: {
+            elements: whole(
+              Object.keys(components).filter((item) => components[item]!.domain === id),
+            ),
+          },
+        },
+      ]),
+    ),
+    'others-view': {
+      name: 'Systems of others',
+      description: 'What the marketplace buys or asks from others, and what calls it.',
+      kind: 'landscape',
+      include: { elements: whole([...callers, ...others]) },
+    },
+    ...Object.fromEntries(
+      Object.entries(flows).map(([id, { name, trigger }]) => [
+        `${id}-view`,
+        { name, description: trigger, kind: 'dynamic', flow: id },
+      ]),
+    ),
+    'staging-view': {
+      name: 'Staging',
+      description: 'What runs in the staging cluster.',
+      kind: 'deployment',
+      environment: 'staging',
+    },
   };
 }
 

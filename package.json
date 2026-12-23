@@ -10,6 +10,7 @@
   },
   "scripts": {
     "generate": "node generator/main.ts",
+    "coverage": "node tools/coverage.ts",
     "test": "node --test 'test/*.test.ts'",
     "typecheck": "tsc -p tsconfig.json",
     "format": "prettier --write .",
@@ -19,7 +20,10 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@asyncapi/parser": "^3.6.6",
+    "@seriousme/openapi-schema-validator": "^2.12.0",
     "@types/node": "^22.20.8",
+    "graphql": "^17.1.0",
     "prettier": "^3.10.3",
     "typescript": "^7.1.2"
   }
