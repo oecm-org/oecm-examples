@@ -8,6 +8,10 @@ revision: 2026-10-16
 generatedAt: 2026-10-16T09:00:00Z
 generator:
   name: hand-written
+formats:
+  # Whom Backstage names for what no team has claimed, such as the servers.
+  backstage:
+    owner: group:default/platform-team
 terms:
   term-order:
     name: Order
@@ -22,15 +26,35 @@ terms:
       - hold
     about:
       - inventory-service
+groups:
+  storefront-team:
+    name: Storefront team
+    summary: Builds the shop, the app and the catalog that customers see.
+    kind: team
+  ordering-team:
+    name: Ordering team
+    summary: Takes the orders and their payments.
+    kind: team
+  fulfilment-team:
+    name: Fulfilment team
+    summary: Looks after the stock and tells customers about their orders.
+    kind: team
+  platform-team:
+    name: Platform team
+    summary: Runs the cloud accounts, the clusters and the event bus for the others.
+    kind: team
 domains:
   storefront:
     name: Storefront
+    owner: storefront-team
     description: Where customers find products and place orders.
   ordering:
     name: Ordering
+    owner: ordering-team
     description: Turning baskets into paid orders.
   fulfilment:
     name: Fulfilment
+    owner: fulfilment-team
     description: Stock, picking and telling customers how their order is doing.
 environments:
   production:
@@ -58,6 +82,7 @@ repositories:
 systems:
   payment-provider:
     name: Payment provider
+    owner: ordering-team
     summary: Charges customers' cards (simulated).
     coverage:
       level: partial
@@ -80,6 +105,7 @@ components:
         version: '3.7'
   order-events:
     name: Order events
+    owner: ordering-team
     summary: Announces placed and cancelled orders.
     coverage:
       level: covered
@@ -90,6 +116,7 @@ components:
     parent: event-bus
   catalog-service:
     name: Catalog service
+    owner: storefront-team
     summary: Serves products, categories and prices.
     domain: storefront
     repositories:
@@ -112,6 +139,7 @@ components:
         kind: framework
   catalog-db:
     name: Catalog database
+    owner: storefront-team
     domain: storefront
     coverage:
       level: covered
@@ -125,6 +153,7 @@ components:
         version: '16'
   inventory-service:
     name: Inventory service
+    owner: fulfilment-team
     summary: Keeps the stock of every product, holds it for orders and makes pick lists.
     domain: fulfilment
     repositories:
@@ -142,6 +171,7 @@ components:
         kind: language
   inventory-db:
     name: Stock table
+    owner: fulfilment-team
     domain: fulfilment
     coverage:
       level: covered
@@ -153,6 +183,7 @@ components:
         kind: product
   notification-function:
     name: Notification function
+    owner: fulfilment-team
     summary: Sends order confirmations by email and push message.
     domain: fulfilment
     repositories:
@@ -169,6 +200,7 @@ components:
         kind: runtime
   order-service:
     name: Order service
+    owner: ordering-team
     summary: Turns baskets into paid orders and announces them.
     domain: ordering
     repositories:
@@ -187,6 +219,7 @@ components:
         kind: runtime
   order-db:
     name: Order database
+    owner: ordering-team
     domain: ordering
     coverage:
       level: covered
@@ -199,6 +232,7 @@ components:
         version: '16'
   web-shop:
     name: Web shop
+    owner: storefront-team
     summary: Lets customers browse, fill a basket and pay.
     domain: storefront
     repositories:
@@ -215,6 +249,7 @@ components:
         kind: framework
   mobile-app:
     name: Mobile app
+    owner: storefront-team
     summary: The same shop on phones, with order tracking.
     domain: storefront
     repositories:
@@ -231,6 +266,7 @@ components:
         kind: framework
   api-gateway:
     name: API gateway
+    owner: storefront-team
     summary: The single public entry point; checks tokens and routes requests.
     domain: storefront
     repositories:

@@ -7,9 +7,12 @@ export interface Model {
   description: string;
   revision: string;
   generator: { name: string };
+  /** What only some of the tools need. */
+  formats: { backstage: { owner: string } };
   topics: Record<string, { name: string }>;
   terms: Record<string, unknown>;
-  domains: Record<string, { name: string; description: string }>;
+  groups: Record<string, { name: string; summary: string; kind: string }>;
+  domains: Record<string, { name: string; owner: string; description: string }>;
   environments: Record<string, { name: string; kind: string }>;
   repositories: Record<string, { name: string; url: string }>;
   systems: Record<string, unknown>;
@@ -35,6 +38,7 @@ export type View = { name: string; description: string } & (
 export interface Component {
   name: string;
   summary: string;
+  owner?: string | undefined;
   domain?: string | undefined;
   repositories?: string[] | undefined;
   coverage: { level: 'covered' | 'partial' | 'uncovered'; note?: string };

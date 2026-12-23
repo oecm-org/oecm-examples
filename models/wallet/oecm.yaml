@@ -10,6 +10,10 @@ revision: 2026-10-11
 generatedAt: 2026-10-11T09:00:00Z
 generator:
   name: hand-written
+formats:
+  # Whom Backstage names for what no team has claimed, such as the servers.
+  backstage:
+    owner: group:default/platform-team
 topics:
   topic-wallets:
     name: Wallets
@@ -168,15 +172,35 @@ terms:
       - topic-accounting
     scope: company
     level: basic
+groups:
+  customer-team:
+    name: Customer team
+    summary: Builds the web wallet, the sign-in and the messages to customers.
+    kind: team
+  payments-team:
+    name: Payments team
+    summary: Moves the money, with the wallets, transfers, exchange quotes and risk checks.
+    kind: team
+  accounting-team:
+    name: Accounting team
+    summary: Keeps the ledger and reconciles it with the payment provider.
+    kind: team
+  platform-team:
+    name: Platform team
+    summary: Runs the cloud account, the data center and the broker for the others.
+    kind: team
 domains:
   customer-experience:
     name: Customer experience
+    owner: customer-team
     description: Sign-in and the customer-facing apps.
   payments:
     name: Payments
+    owner: payments-team
     description: Wallets, transfers, risk decisions and currency conversion.
   accounting:
     name: Accounting
+    owner: accounting-team
     description: The ledger and reconciliation.
 environments:
   production:
@@ -206,6 +230,7 @@ repositories:
 systems:
   money-movement:
     name: Money movement
+    owner: payments-team
     summary: Keeps the wallets and moves money into them and between them.
     description: The wallet and transfer services share one database; they are built from the wallet platform repository and released together.
     domain: payments
@@ -213,6 +238,7 @@ systems:
       - wallet-platform-repo
   ledger:
     name: Ledger
+    owner: accounting-team
     summary: Keeps the books of every money movement and checks them against the provider.
     description: The ledger service books the postings into its database; a nightly job reconciles them with the provider's settlement file. Both come from the ledger repository.
     domain: accounting
@@ -220,6 +246,7 @@ systems:
       - ledger-repo
   payment-provider:
     name: Payment provider
+    owner: payments-team
     summary: Simulated card payment provider for top-ups and refunds.
     coverage:
       level: partial
@@ -233,6 +260,7 @@ systems:
     external: true
   payment-sandbox:
     name: Payment sandbox
+    owner: payments-team
     summary: Test double of the payment provider, used in staging.
     coverage:
       level: partial
@@ -245,6 +273,7 @@ systems:
 components:
   web-wallet:
     name: Web wallet
+    owner: customer-team
     summary: Lets customers see balances, add money and send transfers.
     domain: customer-experience
     repositories:
@@ -261,6 +290,7 @@ components:
         kind: framework
   api-gateway:
     name: API gateway
+    owner: customer-team
     summary: Single entry point for client requests; checks access tokens and routes calls.
     domain: customer-experience
     coverage:
@@ -277,6 +307,7 @@ components:
       - wallet-public-api
   identity-service:
     name: Identity service
+    owner: customer-team
     summary: Signs customers in and issues access tokens.
     domain: customer-experience
     repositories:
@@ -297,6 +328,7 @@ components:
         kind: framework
   wallet-service:
     name: Wallet service
+    owner: payments-team
     summary: Keeps each customer's wallets and balances per currency.
     domain: payments
     repositories:
@@ -330,6 +362,7 @@ components:
       - purse
   transfer-service:
     name: Transfer service
+    owner: payments-team
     summary: Runs top-ups, transfers and refunds from request to completion.
     domain: payments
     repositories:
@@ -356,6 +389,7 @@ components:
       - Send postings to the ledger
   risk-service:
     name: Risk service
+    owner: payments-team
     summary: Approves or rejects money movements using risk rules.
     domain: payments
     repositories:
@@ -375,6 +409,7 @@ components:
         kind: framework
   fx-quote-service:
     name: Exchange quote service
+    owner: payments-team
     summary: Provides exchange rates and short-lived quotes for currency conversion.
     domain: payments
     repositories:
@@ -395,6 +430,7 @@ components:
         kind: runtime
   notification-function:
     name: Notification function
+    owner: customer-team
     summary: Sends e-mail and push messages when a transfer changes status.
     domain: customer-experience
     repositories:
@@ -413,6 +449,7 @@ components:
         kind: product
   transfer-events:
     name: Transfer events
+    owner: payments-team
     summary: Announces every status change of a top-up, transfer or refund.
     coverage:
       level: partial
@@ -428,6 +465,7 @@ components:
       - transfer-status-topic
   wallet-db:
     name: Wallet database
+    owner: payments-team
     summary: Stores wallets, balances and transfer records.
     domain: payments
     coverage:
@@ -456,6 +494,7 @@ components:
         kind: product
   ledger-postings:
     name: Ledger postings
+    owner: accounting-team
     summary: Posting requests sent to the ledger.
     coverage:
       level: covered
@@ -470,6 +509,7 @@ components:
       - ledger.postings.v1
   ledger-service:
     name: Ledger service
+    owner: accounting-team
     summary: Books every money movement as balanced double-entry postings.
     domain: accounting
     repositories:
@@ -492,6 +532,7 @@ components:
         kind: framework
   reconciliation-job:
     name: Reconciliation job
+    owner: accounting-team
     summary: Every night, compares the provider's settlement file with the ledger.
     domain: accounting
     repositories:
@@ -512,6 +553,7 @@ components:
         kind: runtime
   ledger-db:
     name: Ledger database
+    owner: accounting-team
     summary: Stores accounts and journal entries.
     domain: accounting
     coverage:

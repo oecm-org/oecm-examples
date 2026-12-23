@@ -20,7 +20,10 @@ interface File {
 }
 interface OecmTools {
   loadModel(file: string): Promise<Model>;
-  EXPORTERS: Record<string, { export(model: Model): { files: File[] } }>;
+  EXPORTERS: Record<
+    string,
+    { export(model: Model): { files: File[]; diagnostics: Model['diagnostics'] } }
+  >;
 }
 
 /** oecm-tools, which is not on npm: a checkout in this directory or beside it. */
@@ -99,18 +102,34 @@ export const VIEWS: View[] = [
   },
 ];
 
+function exportAs(
+  format: string,
+  model: Model,
+): { files: File[]; diagnostics: Model['diagnostics'] } {
+  const exporter = tools.EXPORTERS[format];
+  if (!exporter) throw new Error(`oecm-tools has no exporter ${format}`);
+  return exporter.export(model);
+}
+
 /** How much each view gets from a model. */
 export async function coverage(model: string): Promise<Map<View, number>> {
   const loaded = await load(model);
   return new Map(
-    VIEWS.map((view) => {
-      const files = view.formats.flatMap((format) => {
-        const exporter = tools.EXPORTERS[format];
-        if (!exporter) throw new Error(`oecm-tools has no exporter ${format}`);
-        return exporter.export(loaded).files;
-      });
-      return [view, view.count(files)];
-    }),
+    VIEWS.map((view) => [
+      view,
+      view.count(view.formats.flatMap((format) => exportAs(format, loaded).files)),
+    ]),
+  );
+}
+
+/** What a view would refuse or show wrongly, since the model leaves out what its format requires. */
+export async function exportErrors(model: string): Promise<string[]> {
+  const loaded = await load(model);
+  const formats = new Set(VIEWS.flatMap((view) => view.formats));
+  return [...formats].flatMap((format) =>
+    exportAs(format, loaded)
+      .diagnostics.filter(({ severity }) => severity === 'error')
+      .map(({ message, path }) => `${format} ${path ?? ''}: ${message}`),
   );
 }
 

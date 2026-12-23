@@ -6,6 +6,9 @@ description: A fictional online marketplace where many sellers sell to customers
 revision: 2026-10-20
 generator:
   name: oecm-examples marketplace generator
+formats:
+  backstage:
+    owner: group:default/platform-team
 topics:
   topic-sellers:
     name: Sellers
@@ -117,42 +120,107 @@ terms:
       - topic-fulfilment
     scope: company
     level: intermediate
+groups:
+  storefront-team:
+    name: Storefront team
+    summary: Builds and runs the storefront domain.
+    kind: team
+  catalog-team:
+    name: Catalog team
+    summary: Builds and runs the catalog domain.
+    kind: team
+  search-team:
+    name: Search team
+    summary: Builds and runs the search domain.
+    kind: team
+  pricing-team:
+    name: Pricing team
+    summary: Builds and runs the pricing domain.
+    kind: team
+  checkout-team:
+    name: Checkout team
+    summary: Builds and runs the checkout domain.
+    kind: team
+  orders-team:
+    name: Orders team
+    summary: Builds and runs the orders domain.
+    kind: team
+  payments-team:
+    name: Payments team
+    summary: Builds and runs the payments domain.
+    kind: team
+  fulfilment-team:
+    name: Fulfilment team
+    summary: Builds and runs the fulfilment domain.
+    kind: team
+  shipping-team:
+    name: Shipping team
+    summary: Builds and runs the shipping domain.
+    kind: team
+  customers-team:
+    name: Customers team
+    summary: Builds and runs the customers domain.
+    kind: team
+  sellers-team:
+    name: Sellers team
+    summary: Builds and runs the sellers domain.
+    kind: team
+  customer-care-team:
+    name: Customer care team
+    summary: Builds and runs the customer care domain.
+    kind: team
+  platform-team:
+    name: Platform team
+    summary: Runs the cloud account, the clusters and the event bus for the others.
+    kind: team
 domains:
   storefront:
     name: Storefront
+    owner: storefront-team
     description: Where customers browse, search and buy, on the web and in the mobile apps.
   catalog:
     name: Catalog
+    owner: catalog-team
     description: "What is for sale: products, their variants, categories and media."
   search:
     name: Search
+    owner: search-team
     description: Finding products by words, filters and categories.
   pricing:
     name: Pricing
+    owner: pricing-team
     description: Prices, promotions, vouchers and the taxes on them.
   checkout:
     name: Checkout
+    owner: checkout-team
     description: Baskets, delivery options and placing an order.
   orders:
     name: Orders
+    owner: orders-team
     description: Orders from placement to completion, with their changes and cancellations.
   payments:
     name: Payments
+    owner: payments-team
     description: Taking payments, refunds and checking them for fraud.
   fulfilment:
     name: Fulfilment
+    owner: fulfilment-team
     description: Stock, warehouses, picking and packing orders.
   shipping:
     name: Shipping
+    owner: shipping-team
     description: Sending parcels with carriers and following them to the door.
   customers:
     name: Customers
+    owner: customers-team
     description: Customer accounts, addresses, sign-in and the messages customers get.
   sellers:
     name: Sellers
+    owner: sellers-team
     description: "The sellers who sell on the marketplace: their shops, products, payouts and reports."
   customer-care:
     name: Customer care
+    owner: customer-care-team
     description: "Helping customers who write, chat or call: tickets, chats and the help center."
 environments:
   production:
@@ -202,72 +270,84 @@ systems:
   storefront-back-office:
     name: Storefront back office
     summary: Lets staff look after the storefront domain and records what they change.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
   catalog-back-office:
     name: Catalog back office
     summary: Lets staff look after the catalog domain and records what they change.
+    owner: catalog-team
     domain: catalog
     repositories:
       - catalog-repository
   search-back-office:
     name: Search back office
     summary: Lets staff look after the search domain and records what they change.
+    owner: search-team
     domain: search
     repositories:
       - search-repository
   pricing-back-office:
     name: Pricing back office
     summary: Lets staff look after the pricing domain and records what they change.
+    owner: pricing-team
     domain: pricing
     repositories:
       - pricing-repository
   checkout-back-office:
     name: Checkout back office
     summary: Lets staff look after the checkout domain and records what they change.
+    owner: checkout-team
     domain: checkout
     repositories:
       - checkout-repository
   orders-back-office:
     name: Orders back office
     summary: Lets staff look after the orders domain and records what they change.
+    owner: orders-team
     domain: orders
     repositories:
       - orders-repository
   payments-back-office:
     name: Payments back office
     summary: Lets staff look after the payments domain and records what they change.
+    owner: payments-team
     domain: payments
     repositories:
       - payments-repository
   fulfilment-back-office:
     name: Fulfilment back office
     summary: Lets staff look after the fulfilment domain and records what they change.
+    owner: fulfilment-team
     domain: fulfilment
     repositories:
       - fulfilment-repository
   shipping-back-office:
     name: Shipping back office
     summary: Lets staff look after the shipping domain and records what they change.
+    owner: shipping-team
     domain: shipping
     repositories:
       - shipping-repository
   customers-back-office:
     name: Customers back office
     summary: Lets staff look after the customers domain and records what they change.
+    owner: customers-team
     domain: customers
     repositories:
       - customers-repository
   sellers-back-office:
     name: Sellers back office
     summary: Lets staff look after the sellers domain and records what they change.
+    owner: sellers-team
     domain: sellers
     repositories:
       - sellers-repository
   customer-care-back-office:
     name: Customer care back office
     summary: Lets staff look after the customer care domain and records what they change.
+    owner: customer-care-team
     domain: customer-care
     repositories:
       - customer-care-repository
@@ -347,6 +427,7 @@ components:
   web-shop:
     name: Web shop
     summary: Lets customers browse and buy in the browser.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -363,6 +444,7 @@ components:
   ios-app:
     name: iOS app
     summary: Lets customers browse and buy on iPhones.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -379,6 +461,7 @@ components:
   android-app:
     name: Android app
     summary: Lets customers browse and buy on Android phones.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -395,6 +478,7 @@ components:
   storefront-api:
     name: Storefront API
     summary: Puts together the pages the shop and the apps show.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -413,6 +497,7 @@ components:
   recommendation-service:
     name: Recommendation service
     summary: Suggests products from what a customer looked at and bought.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -431,6 +516,7 @@ components:
   review-service:
     name: Review service
     summary: Keeps the reviews customers write about products.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -449,6 +535,7 @@ components:
   content-service:
     name: Content service
     summary: Serves the banners and landing pages of the shop.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -467,6 +554,7 @@ components:
   wishlist-service:
     name: Wishlist service
     summary: Keeps the products customers want to buy later.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -483,6 +571,7 @@ components:
   session-service:
     name: Session service
     summary: Keeps the sessions of signed-in and guest customers.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -498,6 +587,7 @@ components:
   feature-flag-service:
     name: Feature flag service
     summary: Turns features of the shop on and off per audience.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -514,6 +604,7 @@ components:
   image-service:
     name: Image service
     summary: Serves product images in the sizes the pages need.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -530,6 +621,7 @@ components:
   review-database:
     name: Review database
     summary: Keeps the data of the storefront domain.
+    owner: storefront-team
     domain: storefront
     coverage:
       level: partial
@@ -540,6 +632,7 @@ components:
   content-database:
     name: Content database
     summary: Keeps the data of the storefront domain.
+    owner: storefront-team
     domain: storefront
     coverage:
       level: partial
@@ -550,6 +643,7 @@ components:
   session-cache:
     name: Session cache
     summary: Keeps the data of the storefront domain.
+    owner: storefront-team
     domain: storefront
     coverage:
       level: partial
@@ -560,6 +654,7 @@ components:
   wishlist-database:
     name: Wishlist database
     summary: Keeps the data of the storefront domain.
+    owner: storefront-team
     domain: storefront
     coverage:
       level: partial
@@ -570,6 +665,7 @@ components:
   review-events:
     name: Review events
     summary: Carries "Review added" to whoever listens.
+    owner: storefront-team
     domain: storefront
     coverage:
       level: partial
@@ -584,6 +680,7 @@ components:
   product-view-events:
     name: Product view events
     summary: Carries "Product viewed" to whoever listens.
+    owner: storefront-team
     domain: storefront
     coverage:
       level: partial
@@ -598,6 +695,7 @@ components:
   sitemap-job:
     name: Sitemap job
     summary: Writes the sitemap of the shop every night.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -612,6 +710,7 @@ components:
   review-moderation-function:
     name: Review moderation function
     summary: Checks new reviews for words that are not allowed.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -628,6 +727,7 @@ components:
   storefront-admin:
     name: Storefront admin
     summary: Lets staff look after the storefront domain.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -645,6 +745,7 @@ components:
   storefront-back-office-api:
     name: Storefront back-office API
     summary: Serves the storefront admin.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -664,6 +765,7 @@ components:
   storefront-audit-log:
     name: Storefront audit log
     summary: Keeps who changed what in the storefront domain.
+    owner: storefront-team
     domain: storefront
     coverage:
       level: partial
@@ -675,6 +777,7 @@ components:
   storefront-metrics-job:
     name: Storefront metrics job
     summary: Counts what happened in the storefront domain every hour.
+    owner: storefront-team
     domain: storefront
     repositories:
       - storefront-repository
@@ -690,6 +793,7 @@ components:
   product-service:
     name: Product service
     summary: Keeps products and their variants.
+    owner: catalog-team
     domain: catalog
     repositories:
       - catalog-repository
@@ -708,6 +812,7 @@ components:
   category-service:
     name: Category service
     summary: Keeps the tree of categories products belong to.
+    owner: catalog-team
     domain: catalog
     repositories:
       - catalog-repository
@@ -726,6 +831,7 @@ components:
   media-service:
     name: Media service
     summary: Keeps the photos and videos of products.
+    owner: catalog-team
     domain: catalog
     repositories:
       - catalog-repository
@@ -742,6 +848,7 @@ components:
   attribute-service:
     name: Attribute service
     summary: Keeps the attributes each category asks for.
+    owner: catalog-team
     domain: catalog
     repositories:
       - catalog-repository
@@ -759,6 +866,7 @@ components:
   brand-service:
     name: Brand service
     summary: Keeps the brands products are sold under.
+    owner: catalog-team
     domain: catalog
     repositories:
       - catalog-repository
@@ -777,6 +885,7 @@ components:
   catalog-import-service:
     name: Catalog import service
     summary: Reads product files sellers upload.
+    owner: catalog-team
     domain: catalog
     repositories:
       - catalog-repository
@@ -795,6 +904,7 @@ components:
   product-validation-service:
     name: Product validation service
     summary: Checks that a product is complete before it goes live.
+    owner: catalog-team
     domain: catalog
     repositories:
       - catalog-repository
@@ -813,6 +923,7 @@ components:
   product-database:
     name: Product database
     summary: Keeps the data of the catalog domain.
+    owner: catalog-team
     domain: catalog
     coverage:
       level: partial
@@ -823,6 +934,7 @@ components:
   category-database:
     name: Category database
     summary: Keeps the data of the catalog domain.
+    owner: catalog-team
     domain: catalog
     coverage:
       level: partial
@@ -833,6 +945,7 @@ components:
   media-store:
     name: Media store
     summary: Keeps the data of the catalog domain.
+    owner: catalog-team
     domain: catalog
     coverage:
       level: partial
@@ -843,6 +956,7 @@ components:
   import-database:
     name: Import database
     summary: Keeps the data of the catalog domain.
+    owner: catalog-team
     domain: catalog
     coverage:
       level: partial
@@ -853,6 +967,7 @@ components:
   product-events:
     name: Product events
     summary: Carries "Product changed" to whoever listens.
+    owner: catalog-team
     domain: catalog
     coverage:
       level: partial
@@ -867,6 +982,7 @@ components:
   category-events:
     name: Category events
     summary: Carries "Category changed" to whoever listens.
+    owner: catalog-team
     domain: catalog
     coverage:
       level: partial
@@ -881,6 +997,7 @@ components:
   catalog-export-job:
     name: Catalog export job
     summary: Exports the catalog for price comparison sites every night.
+    owner: catalog-team
     domain: catalog
     repositories:
       - catalog-repository
@@ -895,6 +1012,7 @@ components:
   media-thumbnail-function:
     name: Thumbnail function
     summary: Makes small versions of uploaded photos.
+    owner: catalog-team
     domain: catalog
     repositories:
       - catalog-repository
@@ -911,6 +1029,7 @@ components:
   catalog-admin:
     name: Catalog admin
     summary: Lets staff look after the catalog domain.
+    owner: catalog-team
     domain: catalog
     repositories:
       - catalog-repository
@@ -928,6 +1047,7 @@ components:
   catalog-back-office-api:
     name: Catalog back-office API
     summary: Serves the catalog admin.
+    owner: catalog-team
     domain: catalog
     repositories:
       - catalog-repository
@@ -947,6 +1067,7 @@ components:
   catalog-audit-log:
     name: Catalog audit log
     summary: Keeps who changed what in the catalog domain.
+    owner: catalog-team
     domain: catalog
     coverage:
       level: partial
@@ -958,6 +1079,7 @@ components:
   catalog-dead-letters:
     name: Catalog dead letters
     summary: Holds the messages the catalog domain could not handle.
+    owner: catalog-team
     domain: catalog
     coverage:
       level: partial
@@ -969,6 +1091,7 @@ components:
   catalog-metrics-job:
     name: Catalog metrics job
     summary: Counts what happened in the catalog domain every hour.
+    owner: catalog-team
     domain: catalog
     repositories:
       - catalog-repository
@@ -984,6 +1107,7 @@ components:
   search-service:
     name: Search service
     summary: Finds products for words and filters.
+    owner: search-team
     domain: search
     repositories:
       - search-repository
@@ -1002,6 +1126,7 @@ components:
   suggestion-service:
     name: Suggestion service
     summary: Completes what customers start to type.
+    owner: search-team
     domain: search
     repositories:
       - search-repository
@@ -1018,6 +1143,7 @@ components:
   ranking-service:
     name: Ranking service
     summary: Orders search results by relevance and sales.
+    owner: search-team
     domain: search
     repositories:
       - search-repository
@@ -1035,6 +1161,7 @@ components:
   indexing-service:
     name: Indexing service
     summary: Keeps the search index up to date with the catalog.
+    owner: search-team
     domain: search
     repositories:
       - search-repository
@@ -1053,6 +1180,7 @@ components:
   synonym-service:
     name: Synonym service
     summary: Keeps the words that mean the same to searchers.
+    owner: search-team
     domain: search
     repositories:
       - search-repository
@@ -1071,6 +1199,7 @@ components:
   search-index:
     name: Search index
     summary: Keeps the data of the search domain.
+    owner: search-team
     domain: search
     coverage:
       level: partial
@@ -1081,6 +1210,7 @@ components:
   suggestion-cache:
     name: Suggestion cache
     summary: Keeps the data of the search domain.
+    owner: search-team
     domain: search
     coverage:
       level: partial
@@ -1091,6 +1221,7 @@ components:
   ranking-database:
     name: Ranking database
     summary: Keeps the data of the search domain.
+    owner: search-team
     domain: search
     coverage:
       level: partial
@@ -1101,6 +1232,7 @@ components:
   search-events:
     name: Search events
     summary: Carries "Search made" to whoever listens.
+    owner: search-team
     domain: search
     coverage:
       level: partial
@@ -1115,6 +1247,7 @@ components:
   full-reindex-job:
     name: Full reindex job
     summary: Rebuilds the search index from the catalog every week.
+    owner: search-team
     domain: search
     repositories:
       - search-repository
@@ -1129,6 +1262,7 @@ components:
   ranking-training-job:
     name: Ranking training job
     summary: Learns the ranking again from last week's searches.
+    owner: search-team
     domain: search
     repositories:
       - search-repository
@@ -1143,6 +1277,7 @@ components:
   search-admin:
     name: Search admin
     summary: Lets staff look after the search domain.
+    owner: search-team
     domain: search
     repositories:
       - search-repository
@@ -1160,6 +1295,7 @@ components:
   search-back-office-api:
     name: Search back-office API
     summary: Serves the search admin.
+    owner: search-team
     domain: search
     repositories:
       - search-repository
@@ -1179,6 +1315,7 @@ components:
   search-audit-log:
     name: Search audit log
     summary: Keeps who changed what in the search domain.
+    owner: search-team
     domain: search
     coverage:
       level: partial
@@ -1190,6 +1327,7 @@ components:
   search-dead-letters:
     name: Search dead letters
     summary: Holds the messages the search domain could not handle.
+    owner: search-team
     domain: search
     coverage:
       level: partial
@@ -1201,6 +1339,7 @@ components:
   search-metrics-job:
     name: Search metrics job
     summary: Counts what happened in the search domain every hour.
+    owner: search-team
     domain: search
     repositories:
       - search-repository
@@ -1216,6 +1355,7 @@ components:
   price-service:
     name: Price service
     summary: Gives the price of a product for a customer.
+    owner: pricing-team
     domain: pricing
     repositories:
       - pricing-repository
@@ -1234,6 +1374,7 @@ components:
   promotion-service:
     name: Promotion service
     summary: Applies the promotions that run at a time.
+    owner: pricing-team
     domain: pricing
     repositories:
       - pricing-repository
@@ -1252,6 +1393,7 @@ components:
   voucher-service:
     name: Voucher service
     summary: Checks and redeems vouchers.
+    owner: pricing-team
     domain: pricing
     repositories:
       - pricing-repository
@@ -1270,6 +1412,7 @@ components:
   tax-service:
     name: Tax service
     summary: Works out the taxes on a basket.
+    owner: pricing-team
     domain: pricing
     repositories:
       - pricing-repository
@@ -1287,6 +1430,7 @@ components:
   currency-service:
     name: Currency service
     summary: Converts prices between currencies.
+    owner: pricing-team
     domain: pricing
     repositories:
       - pricing-repository
@@ -1303,6 +1447,7 @@ components:
   price-rule-service:
     name: Price rule service
     summary: Keeps the rules sellers set for their prices.
+    owner: pricing-team
     domain: pricing
     repositories:
       - pricing-repository
@@ -1321,6 +1466,7 @@ components:
   price-database:
     name: Price database
     summary: Keeps the data of the pricing domain.
+    owner: pricing-team
     domain: pricing
     coverage:
       level: partial
@@ -1331,6 +1477,7 @@ components:
   promotion-database:
     name: Promotion database
     summary: Keeps the data of the pricing domain.
+    owner: pricing-team
     domain: pricing
     coverage:
       level: partial
@@ -1341,6 +1488,7 @@ components:
   voucher-database:
     name: Voucher database
     summary: Keeps the data of the pricing domain.
+    owner: pricing-team
     domain: pricing
     coverage:
       level: partial
@@ -1351,6 +1499,7 @@ components:
   price-cache:
     name: Price cache
     summary: Keeps the data of the pricing domain.
+    owner: pricing-team
     domain: pricing
     coverage:
       level: partial
@@ -1361,6 +1510,7 @@ components:
   price-events:
     name: Price events
     summary: Carries "Price changed" to whoever listens.
+    owner: pricing-team
     domain: pricing
     coverage:
       level: partial
@@ -1375,6 +1525,7 @@ components:
   exchange-rate-job:
     name: Exchange rate job
     summary: Fetches the day's exchange rates every morning.
+    owner: pricing-team
     domain: pricing
     repositories:
       - pricing-repository
@@ -1389,6 +1540,7 @@ components:
   promotion-scheduler-job:
     name: Promotion scheduler job
     summary: Starts and ends promotions on time.
+    owner: pricing-team
     domain: pricing
     repositories:
       - pricing-repository
@@ -1403,6 +1555,7 @@ components:
   pricing-admin:
     name: Pricing admin
     summary: Lets staff look after the pricing domain.
+    owner: pricing-team
     domain: pricing
     repositories:
       - pricing-repository
@@ -1420,6 +1573,7 @@ components:
   pricing-back-office-api:
     name: Pricing back-office API
     summary: Serves the pricing admin.
+    owner: pricing-team
     domain: pricing
     repositories:
       - pricing-repository
@@ -1439,6 +1593,7 @@ components:
   pricing-audit-log:
     name: Pricing audit log
     summary: Keeps who changed what in the pricing domain.
+    owner: pricing-team
     domain: pricing
     coverage:
       level: partial
@@ -1450,6 +1605,7 @@ components:
   pricing-dead-letters:
     name: Pricing dead letters
     summary: Holds the messages the pricing domain could not handle.
+    owner: pricing-team
     domain: pricing
     coverage:
       level: partial
@@ -1461,6 +1617,7 @@ components:
   pricing-metrics-job:
     name: Pricing metrics job
     summary: Counts what happened in the pricing domain every hour.
+    owner: pricing-team
     domain: pricing
     repositories:
       - pricing-repository
@@ -1476,6 +1633,7 @@ components:
   checkout-service:
     name: Checkout service
     summary: Turns a basket into an order once it is paid.
+    owner: checkout-team
     domain: checkout
     repositories:
       - checkout-repository
@@ -1494,6 +1652,7 @@ components:
   basket-service:
     name: Basket service
     summary: Keeps what customers put in their baskets.
+    owner: checkout-team
     domain: checkout
     repositories:
       - checkout-repository
@@ -1510,6 +1669,7 @@ components:
   delivery-option-service:
     name: Delivery option service
     summary: Offers delivery options and their cost for a basket.
+    owner: checkout-team
     domain: checkout
     repositories:
       - checkout-repository
@@ -1528,6 +1688,7 @@ components:
   address-validation-service:
     name: Address validation service
     summary: Checks that a delivery address exists.
+    owner: checkout-team
     domain: checkout
     repositories:
       - checkout-repository
@@ -1543,6 +1704,7 @@ components:
   checkout-rules-service:
     name: Checkout rules service
     summary: Decides what a basket may hold, such as age-restricted goods.
+    owner: checkout-team
     domain: checkout
     repositories:
       - checkout-repository
@@ -1561,6 +1723,7 @@ components:
   basket-database:
     name: Basket database
     summary: Keeps the data of the checkout domain.
+    owner: checkout-team
     domain: checkout
     coverage:
       level: partial
@@ -1571,6 +1734,7 @@ components:
   checkout-database:
     name: Checkout database
     summary: Keeps the data of the checkout domain.
+    owner: checkout-team
     domain: checkout
     coverage:
       level: partial
@@ -1581,6 +1745,7 @@ components:
   checkout-events:
     name: Checkout events
     summary: Carries "Checkout abandoned" to whoever listens.
+    owner: checkout-team
     domain: checkout
     coverage:
       level: partial
@@ -1595,6 +1760,7 @@ components:
   abandoned-basket-job:
     name: Abandoned basket job
     summary: Finds baskets left for a day and reminds their owners.
+    owner: checkout-team
     domain: checkout
     repositories:
       - checkout-repository
@@ -1609,6 +1775,7 @@ components:
   basket-cleanup-job:
     name: Basket cleanup job
     summary: Removes guest baskets older than a month.
+    owner: checkout-team
     domain: checkout
     repositories:
       - checkout-repository
@@ -1623,6 +1790,7 @@ components:
   checkout-admin:
     name: Checkout admin
     summary: Lets staff look after the checkout domain.
+    owner: checkout-team
     domain: checkout
     repositories:
       - checkout-repository
@@ -1640,6 +1808,7 @@ components:
   checkout-back-office-api:
     name: Checkout back-office API
     summary: Serves the checkout admin.
+    owner: checkout-team
     domain: checkout
     repositories:
       - checkout-repository
@@ -1659,6 +1828,7 @@ components:
   checkout-audit-log:
     name: Checkout audit log
     summary: Keeps who changed what in the checkout domain.
+    owner: checkout-team
     domain: checkout
     coverage:
       level: partial
@@ -1670,6 +1840,7 @@ components:
   checkout-dead-letters:
     name: Checkout dead letters
     summary: Holds the messages the checkout domain could not handle.
+    owner: checkout-team
     domain: checkout
     coverage:
       level: partial
@@ -1681,6 +1852,7 @@ components:
   checkout-metrics-job:
     name: Checkout metrics job
     summary: Counts what happened in the checkout domain every hour.
+    owner: checkout-team
     domain: checkout
     repositories:
       - checkout-repository
@@ -1696,6 +1868,7 @@ components:
   order-service:
     name: Order service
     summary: Keeps orders and their state.
+    owner: orders-team
     domain: orders
     repositories:
       - orders-repository
@@ -1714,6 +1887,7 @@ components:
   order-history-service:
     name: Order history service
     summary: Shows customers and sellers what they ordered or sold before.
+    owner: orders-team
     domain: orders
     repositories:
       - orders-repository
@@ -1732,6 +1906,7 @@ components:
   invoice-service:
     name: Invoice service
     summary: Writes the invoices of orders.
+    owner: orders-team
     domain: orders
     repositories:
       - orders-repository
@@ -1750,6 +1925,7 @@ components:
   return-service:
     name: Return service
     summary: Handles items customers send back.
+    owner: orders-team
     domain: orders
     repositories:
       - orders-repository
@@ -1768,6 +1944,7 @@ components:
   order-split-service:
     name: Order split service
     summary: Splits an order into one part per seller and warehouse.
+    owner: orders-team
     domain: orders
     repositories:
       - orders-repository
@@ -1785,6 +1962,7 @@ components:
   cancellation-service:
     name: Cancellation service
     summary: Decides whether an order can still be cancelled.
+    owner: orders-team
     domain: orders
     repositories:
       - orders-repository
@@ -1803,6 +1981,7 @@ components:
   order-database:
     name: Order database
     summary: Keeps the data of the orders domain.
+    owner: orders-team
     domain: orders
     coverage:
       level: partial
@@ -1813,6 +1992,7 @@ components:
   invoice-store:
     name: Invoice store
     summary: Keeps the data of the orders domain.
+    owner: orders-team
     domain: orders
     coverage:
       level: partial
@@ -1823,6 +2003,7 @@ components:
   return-database:
     name: Return database
     summary: Keeps the data of the orders domain.
+    owner: orders-team
     domain: orders
     coverage:
       level: partial
@@ -1833,6 +2014,7 @@ components:
   order-events:
     name: Order events
     summary: Carries "Order placed" to whoever listens.
+    owner: orders-team
     domain: orders
     coverage:
       level: partial
@@ -1847,6 +2029,7 @@ components:
   return-events:
     name: Return events
     summary: Carries "Return approved" to whoever listens.
+    owner: orders-team
     domain: orders
     coverage:
       level: partial
@@ -1861,6 +2044,7 @@ components:
   invoice-archive-job:
     name: Invoice archive job
     summary: Moves invoices older than a year to cheaper storage.
+    owner: orders-team
     domain: orders
     repositories:
       - orders-repository
@@ -1875,6 +2059,7 @@ components:
   order-timeout-function:
     name: Order timeout function
     summary: Cancels orders that were never paid.
+    owner: orders-team
     domain: orders
     repositories:
       - orders-repository
@@ -1891,6 +2076,7 @@ components:
   orders-admin:
     name: Orders admin
     summary: Lets staff look after the orders domain.
+    owner: orders-team
     domain: orders
     repositories:
       - orders-repository
@@ -1908,6 +2094,7 @@ components:
   orders-back-office-api:
     name: Orders back-office API
     summary: Serves the orders admin.
+    owner: orders-team
     domain: orders
     repositories:
       - orders-repository
@@ -1927,6 +2114,7 @@ components:
   orders-audit-log:
     name: Orders audit log
     summary: Keeps who changed what in the orders domain.
+    owner: orders-team
     domain: orders
     coverage:
       level: partial
@@ -1938,6 +2126,7 @@ components:
   orders-dead-letters:
     name: Orders dead letters
     summary: Holds the messages the orders domain could not handle.
+    owner: orders-team
     domain: orders
     coverage:
       level: partial
@@ -1949,6 +2138,7 @@ components:
   orders-metrics-job:
     name: Orders metrics job
     summary: Counts what happened in the orders domain every hour.
+    owner: orders-team
     domain: orders
     repositories:
       - orders-repository
@@ -1964,6 +2154,7 @@ components:
   payment-service:
     name: Payment service
     summary: Takes payments by card and wallet.
+    owner: payments-team
     domain: payments
     repositories:
       - payments-repository
@@ -1982,6 +2173,7 @@ components:
   refund-service:
     name: Refund service
     summary: Pays money back for returns and cancellations.
+    owner: payments-team
     domain: payments
     repositories:
       - payments-repository
@@ -2000,6 +2192,7 @@ components:
   fraud-check-service:
     name: Fraud check service
     summary: Scores payments for the risk of fraud.
+    owner: payments-team
     domain: payments
     repositories:
       - payments-repository
@@ -2018,6 +2211,7 @@ components:
   payment-method-service:
     name: Payment method service
     summary: Keeps the cards and wallets customers saved.
+    owner: payments-team
     domain: payments
     repositories:
       - payments-repository
@@ -2036,6 +2230,7 @@ components:
   ledger-service:
     name: Ledger service
     summary: Books every payment and refund.
+    owner: payments-team
     domain: payments
     repositories:
       - payments-repository
@@ -2053,6 +2248,7 @@ components:
   reconciliation-service:
     name: Reconciliation service
     summary: Matches the bank's statements with the ledger.
+    owner: payments-team
     domain: payments
     repositories:
       - payments-repository
@@ -2071,6 +2267,7 @@ components:
   payment-database:
     name: Payment database
     summary: Keeps the data of the payments domain.
+    owner: payments-team
     domain: payments
     coverage:
       level: partial
@@ -2081,6 +2278,7 @@ components:
   ledger-database:
     name: Ledger database
     summary: Keeps the data of the payments domain.
+    owner: payments-team
     domain: payments
     coverage:
       level: partial
@@ -2091,6 +2289,7 @@ components:
   payment-method-vault:
     name: Payment method vault
     summary: Keeps the data of the payments domain.
+    owner: payments-team
     domain: payments
     coverage:
       level: partial
@@ -2101,6 +2300,7 @@ components:
   payment-events:
     name: Payment events
     summary: Carries "Payment captured" to whoever listens.
+    owner: payments-team
     domain: payments
     coverage:
       level: partial
@@ -2115,6 +2315,7 @@ components:
   settlement-job:
     name: Settlement job
     summary: Reads the payment provider's settlement files every night.
+    owner: payments-team
     domain: payments
     repositories:
       - payments-repository
@@ -2129,6 +2330,7 @@ components:
   payment-retry-function:
     name: Payment retry function
     summary: Tries captures again that failed for a passing reason.
+    owner: payments-team
     domain: payments
     repositories:
       - payments-repository
@@ -2145,6 +2347,7 @@ components:
   payments-admin:
     name: Payments admin
     summary: Lets staff look after the payments domain.
+    owner: payments-team
     domain: payments
     repositories:
       - payments-repository
@@ -2162,6 +2365,7 @@ components:
   payments-back-office-api:
     name: Payments back-office API
     summary: Serves the payments admin.
+    owner: payments-team
     domain: payments
     repositories:
       - payments-repository
@@ -2181,6 +2385,7 @@ components:
   payments-audit-log:
     name: Payments audit log
     summary: Keeps who changed what in the payments domain.
+    owner: payments-team
     domain: payments
     coverage:
       level: partial
@@ -2192,6 +2397,7 @@ components:
   payments-dead-letters:
     name: Payments dead letters
     summary: Holds the messages the payments domain could not handle.
+    owner: payments-team
     domain: payments
     coverage:
       level: partial
@@ -2203,6 +2409,7 @@ components:
   payments-metrics-job:
     name: Payments metrics job
     summary: Counts what happened in the payments domain every hour.
+    owner: payments-team
     domain: payments
     repositories:
       - payments-repository
@@ -2218,6 +2425,7 @@ components:
   stock-service:
     name: Stock service
     summary: Keeps how much of each product the warehouses hold.
+    owner: fulfilment-team
     domain: fulfilment
     repositories:
       - fulfilment-repository
@@ -2236,6 +2444,7 @@ components:
   fulfilment-planner:
     name: Fulfilment planner
     summary: Decides which warehouse ships which order line.
+    owner: fulfilment-team
     domain: fulfilment
     repositories:
       - fulfilment-repository
@@ -2254,6 +2463,7 @@ components:
   warehouse-service:
     name: Warehouse service
     summary: Runs picking and packing in the warehouses.
+    owner: fulfilment-team
     domain: fulfilment
     repositories:
       - fulfilment-repository
@@ -2272,6 +2482,7 @@ components:
   inbound-service:
     name: Inbound service
     summary: Receives goods sellers send to the warehouses.
+    owner: fulfilment-team
     domain: fulfilment
     repositories:
       - fulfilment-repository
@@ -2290,6 +2501,7 @@ components:
   slotting-service:
     name: Slotting service
     summary: Decides where in a warehouse each product is kept.
+    owner: fulfilment-team
     domain: fulfilment
     repositories:
       - fulfilment-repository
@@ -2307,6 +2519,7 @@ components:
   packaging-service:
     name: Packaging service
     summary: Chooses the box for each parcel.
+    owner: fulfilment-team
     domain: fulfilment
     repositories:
       - fulfilment-repository
@@ -2323,6 +2536,7 @@ components:
   stock-database:
     name: Stock database
     summary: Keeps the data of the fulfilment domain.
+    owner: fulfilment-team
     domain: fulfilment
     coverage:
       level: partial
@@ -2333,6 +2547,7 @@ components:
   warehouse-database:
     name: Warehouse database
     summary: Keeps the data of the fulfilment domain.
+    owner: fulfilment-team
     domain: fulfilment
     coverage:
       level: partial
@@ -2343,6 +2558,7 @@ components:
   inbound-database:
     name: Inbound database
     summary: Keeps the data of the fulfilment domain.
+    owner: fulfilment-team
     domain: fulfilment
     coverage:
       level: partial
@@ -2353,6 +2569,7 @@ components:
   stock-events:
     name: Stock events
     summary: Carries "Stock changed" to whoever listens.
+    owner: fulfilment-team
     domain: fulfilment
     coverage:
       level: partial
@@ -2367,6 +2584,7 @@ components:
   fulfilment-events:
     name: Fulfilment events
     summary: Carries "Parcel packed" to whoever listens.
+    owner: fulfilment-team
     domain: fulfilment
     coverage:
       level: partial
@@ -2381,6 +2599,7 @@ components:
   stock-count-job:
     name: Stock count job
     summary: Compares counted stock with the books every week.
+    owner: fulfilment-team
     domain: fulfilment
     repositories:
       - fulfilment-repository
@@ -2395,6 +2614,7 @@ components:
   replenishment-job:
     name: Replenishment job
     summary: Asks sellers for more stock where it runs low.
+    owner: fulfilment-team
     domain: fulfilment
     repositories:
       - fulfilment-repository
@@ -2409,6 +2629,7 @@ components:
   fulfilment-admin:
     name: Fulfilment admin
     summary: Lets staff look after the fulfilment domain.
+    owner: fulfilment-team
     domain: fulfilment
     repositories:
       - fulfilment-repository
@@ -2426,6 +2647,7 @@ components:
   fulfilment-back-office-api:
     name: Fulfilment back-office API
     summary: Serves the fulfilment admin.
+    owner: fulfilment-team
     domain: fulfilment
     repositories:
       - fulfilment-repository
@@ -2445,6 +2667,7 @@ components:
   fulfilment-audit-log:
     name: Fulfilment audit log
     summary: Keeps who changed what in the fulfilment domain.
+    owner: fulfilment-team
     domain: fulfilment
     coverage:
       level: partial
@@ -2456,6 +2679,7 @@ components:
   fulfilment-dead-letters:
     name: Fulfilment dead letters
     summary: Holds the messages the fulfilment domain could not handle.
+    owner: fulfilment-team
     domain: fulfilment
     coverage:
       level: partial
@@ -2467,6 +2691,7 @@ components:
   fulfilment-metrics-job:
     name: Fulfilment metrics job
     summary: Counts what happened in the fulfilment domain every hour.
+    owner: fulfilment-team
     domain: fulfilment
     repositories:
       - fulfilment-repository
@@ -2482,6 +2707,7 @@ components:
   shipment-service:
     name: Shipment service
     summary: Books parcels with carriers.
+    owner: shipping-team
     domain: shipping
     repositories:
       - shipping-repository
@@ -2500,6 +2726,7 @@ components:
   tracking-service:
     name: Tracking service
     summary: Follows parcels on their way.
+    owner: shipping-team
     domain: shipping
     repositories:
       - shipping-repository
@@ -2516,6 +2743,7 @@ components:
   carrier-selection-service:
     name: Carrier selection service
     summary: Picks the carrier for each parcel.
+    owner: shipping-team
     domain: shipping
     repositories:
       - shipping-repository
@@ -2534,6 +2762,7 @@ components:
   label-service:
     name: Label service
     summary: Prints the shipping labels of parcels.
+    owner: shipping-team
     domain: shipping
     repositories:
       - shipping-repository
@@ -2550,6 +2779,7 @@ components:
   delivery-promise-service:
     name: Delivery promise service
     summary: Works out when an order can arrive.
+    owner: shipping-team
     domain: shipping
     repositories:
       - shipping-repository
@@ -2567,6 +2797,7 @@ components:
   shipment-database:
     name: Shipment database
     summary: Keeps the data of the shipping domain.
+    owner: shipping-team
     domain: shipping
     coverage:
       level: partial
@@ -2577,6 +2808,7 @@ components:
   carrier-rate-database:
     name: Carrier rate database
     summary: Keeps the data of the shipping domain.
+    owner: shipping-team
     domain: shipping
     coverage:
       level: partial
@@ -2587,6 +2819,7 @@ components:
   shipment-events:
     name: Shipment events
     summary: Carries "Parcel delivered" to whoever listens.
+    owner: shipping-team
     domain: shipping
     coverage:
       level: partial
@@ -2601,6 +2834,7 @@ components:
   tracking-poll-job:
     name: Tracking poll job
     summary: Asks carriers for news about parcels every hour.
+    owner: shipping-team
     domain: shipping
     repositories:
       - shipping-repository
@@ -2616,6 +2850,7 @@ components:
   carrier-invoice-job:
     name: Carrier invoice job
     summary: Checks carriers' invoices against booked parcels.
+    owner: shipping-team
     domain: shipping
     repositories:
       - shipping-repository
@@ -2630,6 +2865,7 @@ components:
   shipping-admin:
     name: Shipping admin
     summary: Lets staff look after the shipping domain.
+    owner: shipping-team
     domain: shipping
     repositories:
       - shipping-repository
@@ -2647,6 +2883,7 @@ components:
   shipping-back-office-api:
     name: Shipping back-office API
     summary: Serves the shipping admin.
+    owner: shipping-team
     domain: shipping
     repositories:
       - shipping-repository
@@ -2666,6 +2903,7 @@ components:
   shipping-audit-log:
     name: Shipping audit log
     summary: Keeps who changed what in the shipping domain.
+    owner: shipping-team
     domain: shipping
     coverage:
       level: partial
@@ -2677,6 +2915,7 @@ components:
   shipping-dead-letters:
     name: Shipping dead letters
     summary: Holds the messages the shipping domain could not handle.
+    owner: shipping-team
     domain: shipping
     coverage:
       level: partial
@@ -2688,6 +2927,7 @@ components:
   shipping-metrics-job:
     name: Shipping metrics job
     summary: Counts what happened in the shipping domain every hour.
+    owner: shipping-team
     domain: shipping
     repositories:
       - shipping-repository
@@ -2703,6 +2943,7 @@ components:
   account-service:
     name: Account service
     summary: Keeps customer accounts and their settings.
+    owner: customers-team
     domain: customers
     repositories:
       - customers-repository
@@ -2721,6 +2962,7 @@ components:
   identity-service:
     name: Identity service
     summary: Signs customers in and checks their tokens.
+    owner: customers-team
     domain: customers
     repositories:
       - customers-repository
@@ -2737,6 +2979,7 @@ components:
   address-book-service:
     name: Address book service
     summary: Keeps the addresses customers deliver to.
+    owner: customers-team
     domain: customers
     repositories:
       - customers-repository
@@ -2755,6 +2998,7 @@ components:
   notification-service:
     name: Notification service
     summary: Sends customers emails, texts and push messages.
+    owner: customers-team
     domain: customers
     repositories:
       - customers-repository
@@ -2773,6 +3017,7 @@ components:
   consent-service:
     name: Consent service
     summary: Keeps what customers agreed to receive.
+    owner: customers-team
     domain: customers
     repositories:
       - customers-repository
@@ -2791,6 +3036,7 @@ components:
   loyalty-service:
     name: Loyalty service
     summary: Keeps the points customers collect.
+    owner: customers-team
     domain: customers
     repositories:
       - customers-repository
@@ -2808,6 +3054,7 @@ components:
   account-database:
     name: Account database
     summary: Keeps the data of the customers domain.
+    owner: customers-team
     domain: customers
     coverage:
       level: partial
@@ -2818,6 +3065,7 @@ components:
   identity-database:
     name: Identity database
     summary: Keeps the data of the customers domain.
+    owner: customers-team
     domain: customers
     coverage:
       level: partial
@@ -2828,6 +3076,7 @@ components:
   notification-database:
     name: Notification database
     summary: Keeps the data of the customers domain.
+    owner: customers-team
     domain: customers
     coverage:
       level: partial
@@ -2838,6 +3087,7 @@ components:
   loyalty-database:
     name: Loyalty database
     summary: Keeps the data of the customers domain.
+    owner: customers-team
     domain: customers
     coverage:
       level: partial
@@ -2848,6 +3098,7 @@ components:
   account-events:
     name: Account events
     summary: Carries "Account created" to whoever listens.
+    owner: customers-team
     domain: customers
     coverage:
       level: partial
@@ -2862,6 +3113,7 @@ components:
   account-deletion-job:
     name: Account deletion job
     summary: Deletes accounts a month after their owners asked.
+    owner: customers-team
     domain: customers
     repositories:
       - customers-repository
@@ -2876,6 +3128,7 @@ components:
   newsletter-function:
     name: Newsletter function
     summary: Sends the weekly newsletter to those who want it.
+    owner: customers-team
     domain: customers
     repositories:
       - customers-repository
@@ -2892,6 +3145,7 @@ components:
   customers-admin:
     name: Customers admin
     summary: Lets staff look after the customers domain.
+    owner: customers-team
     domain: customers
     repositories:
       - customers-repository
@@ -2909,6 +3163,7 @@ components:
   customers-back-office-api:
     name: Customers back-office API
     summary: Serves the customers admin.
+    owner: customers-team
     domain: customers
     repositories:
       - customers-repository
@@ -2928,6 +3183,7 @@ components:
   customers-audit-log:
     name: Customers audit log
     summary: Keeps who changed what in the customers domain.
+    owner: customers-team
     domain: customers
     coverage:
       level: partial
@@ -2939,6 +3195,7 @@ components:
   customers-dead-letters:
     name: Customers dead letters
     summary: Holds the messages the customers domain could not handle.
+    owner: customers-team
     domain: customers
     coverage:
       level: partial
@@ -2950,6 +3207,7 @@ components:
   customers-metrics-job:
     name: Customers metrics job
     summary: Counts what happened in the customers domain every hour.
+    owner: customers-team
     domain: customers
     repositories:
       - customers-repository
@@ -2965,6 +3223,7 @@ components:
   seller-portal:
     name: Seller portal
     summary: Lets sellers run their shops in the browser.
+    owner: sellers-team
     domain: sellers
     repositories:
       - sellers-repository
@@ -2981,6 +3240,7 @@ components:
   seller-service:
     name: Seller service
     summary: Keeps sellers and their shops.
+    owner: sellers-team
     domain: sellers
     repositories:
       - sellers-repository
@@ -2999,6 +3259,7 @@ components:
   listing-service:
     name: Listing service
     summary: Lets sellers put products up for sale.
+    owner: sellers-team
     domain: sellers
     repositories:
       - sellers-repository
@@ -3017,6 +3278,7 @@ components:
   payout-service:
     name: Payout service
     summary: Pays sellers what they earned.
+    owner: sellers-team
     domain: sellers
     repositories:
       - sellers-repository
@@ -3035,6 +3297,7 @@ components:
   seller-report-service:
     name: Seller report service
     summary: Shows sellers their sales and stock.
+    owner: sellers-team
     domain: sellers
     repositories:
       - sellers-repository
@@ -3053,6 +3316,7 @@ components:
   seller-onboarding-service:
     name: Seller onboarding service
     summary: Checks new sellers before they may sell.
+    owner: sellers-team
     domain: sellers
     repositories:
       - sellers-repository
@@ -3071,6 +3335,7 @@ components:
   commission-service:
     name: Commission service
     summary: Works out the marketplace's commission on each sale.
+    owner: sellers-team
     domain: sellers
     repositories:
       - sellers-repository
@@ -3088,6 +3353,7 @@ components:
   seller-database:
     name: Seller database
     summary: Keeps the data of the sellers domain.
+    owner: sellers-team
     domain: sellers
     coverage:
       level: partial
@@ -3098,6 +3364,7 @@ components:
   listing-database:
     name: Listing database
     summary: Keeps the data of the sellers domain.
+    owner: sellers-team
     domain: sellers
     coverage:
       level: partial
@@ -3108,6 +3375,7 @@ components:
   payout-database:
     name: Payout database
     summary: Keeps the data of the sellers domain.
+    owner: sellers-team
     domain: sellers
     coverage:
       level: partial
@@ -3118,6 +3386,7 @@ components:
   seller-events:
     name: Seller events
     summary: Carries "Listing published" to whoever listens.
+    owner: sellers-team
     domain: sellers
     coverage:
       level: partial
@@ -3132,6 +3401,7 @@ components:
   payout-job:
     name: Payout job
     summary: Pays sellers once a week.
+    owner: sellers-team
     domain: sellers
     repositories:
       - sellers-repository
@@ -3146,6 +3416,7 @@ components:
   seller-report-job:
     name: Seller report job
     summary: Prepares the sellers' monthly reports.
+    owner: sellers-team
     domain: sellers
     repositories:
       - sellers-repository
@@ -3160,6 +3431,7 @@ components:
   sellers-admin:
     name: Sellers admin
     summary: Lets staff look after the sellers domain.
+    owner: sellers-team
     domain: sellers
     repositories:
       - sellers-repository
@@ -3177,6 +3449,7 @@ components:
   sellers-back-office-api:
     name: Sellers back-office API
     summary: Serves the sellers admin.
+    owner: sellers-team
     domain: sellers
     repositories:
       - sellers-repository
@@ -3196,6 +3469,7 @@ components:
   sellers-audit-log:
     name: Sellers audit log
     summary: Keeps who changed what in the sellers domain.
+    owner: sellers-team
     domain: sellers
     coverage:
       level: partial
@@ -3207,6 +3481,7 @@ components:
   sellers-dead-letters:
     name: Sellers dead letters
     summary: Holds the messages the sellers domain could not handle.
+    owner: sellers-team
     domain: sellers
     coverage:
       level: partial
@@ -3218,6 +3493,7 @@ components:
   sellers-metrics-job:
     name: Sellers metrics job
     summary: Counts what happened in the sellers domain every hour.
+    owner: sellers-team
     domain: sellers
     repositories:
       - sellers-repository
@@ -3233,6 +3509,7 @@ components:
   agent-desk:
     name: Agent desk
     summary: Lets support agents answer tickets and chats.
+    owner: customer-care-team
     domain: customer-care
     repositories:
       - customer-care-repository
@@ -3249,6 +3526,7 @@ components:
   ticket-service:
     name: Ticket service
     summary: Keeps the questions customers send and their answers.
+    owner: customer-care-team
     domain: customer-care
     repositories:
       - customer-care-repository
@@ -3267,6 +3545,7 @@ components:
   chat-service:
     name: Chat service
     summary: Runs the live chats between customers and agents.
+    owner: customer-care-team
     domain: customer-care
     repositories:
       - customer-care-repository
@@ -3285,6 +3564,7 @@ components:
   help-center-service:
     name: Help center service
     summary: Serves the articles of the help center.
+    owner: customer-care-team
     domain: customer-care
     repositories:
       - customer-care-repository
@@ -3301,6 +3581,7 @@ components:
   case-routing-service:
     name: Case routing service
     summary: Gives each ticket to the right team of agents.
+    owner: customer-care-team
     domain: customer-care
     repositories:
       - customer-care-repository
@@ -3319,6 +3600,7 @@ components:
   survey-service:
     name: Survey service
     summary: Asks customers how their question was handled.
+    owner: customer-care-team
     domain: customer-care
     repositories:
       - customer-care-repository
@@ -3337,6 +3619,7 @@ components:
   agent-service:
     name: Agent service
     summary: Keeps the agents, their teams and their shifts.
+    owner: customer-care-team
     domain: customer-care
     repositories:
       - customer-care-repository
@@ -3354,6 +3637,7 @@ components:
   ticket-database:
     name: Ticket database
     summary: Keeps the data of the customer care domain.
+    owner: customer-care-team
     domain: customer-care
     coverage:
       level: partial
@@ -3364,6 +3648,7 @@ components:
   chat-history-store:
     name: Chat history store
     summary: Keeps the data of the customer care domain.
+    owner: customer-care-team
     domain: customer-care
     coverage:
       level: partial
@@ -3374,6 +3659,7 @@ components:
   help-center-index:
     name: Help center index
     summary: Keeps the data of the customer care domain.
+    owner: customer-care-team
     domain: customer-care
     coverage:
       level: partial
@@ -3384,6 +3670,7 @@ components:
   ticket-events:
     name: Ticket events
     summary: Carries "Ticket closed" to whoever listens.
+    owner: customer-care-team
     domain: customer-care
     coverage:
       level: partial
@@ -3398,6 +3685,7 @@ components:
   sla-monitor-job:
     name: Service level monitor
     summary: Warns team leads about tickets waiting too long.
+    owner: customer-care-team
     domain: customer-care
     repositories:
       - customer-care-repository
@@ -3412,6 +3700,7 @@ components:
   survey-function:
     name: Survey function
     summary: Sends a survey a day after a ticket is closed.
+    owner: customer-care-team
     domain: customer-care
     repositories:
       - customer-care-repository
@@ -3428,6 +3717,7 @@ components:
   customer-care-admin:
     name: Customer care admin
     summary: Lets staff look after the customer care domain.
+    owner: customer-care-team
     domain: customer-care
     repositories:
       - customer-care-repository
@@ -3445,6 +3735,7 @@ components:
   customer-care-back-office-api:
     name: Customer care back-office API
     summary: Serves the customer care admin.
+    owner: customer-care-team
     domain: customer-care
     repositories:
       - customer-care-repository
@@ -3464,6 +3755,7 @@ components:
   customer-care-audit-log:
     name: Customer care audit log
     summary: Keeps who changed what in the customer care domain.
+    owner: customer-care-team
     domain: customer-care
     coverage:
       level: partial
@@ -3475,6 +3767,7 @@ components:
   customer-care-dead-letters:
     name: Customer care dead letters
     summary: Holds the messages the customer care domain could not handle.
+    owner: customer-care-team
     domain: customer-care
     coverage:
       level: partial
@@ -3486,6 +3779,7 @@ components:
   customer-care-metrics-job:
     name: Customer care metrics job
     summary: Counts what happened in the customer care domain every hour.
+    owner: customer-care-team
     domain: customer-care
     repositories:
       - customer-care-repository
@@ -3501,6 +3795,7 @@ components:
   storefront-gateway:
     name: Storefront gateway
     summary: Routes the calls of the shop and the apps to the services.
+    owner: storefront-team
     domain: storefront
     coverage:
       level: partial
@@ -3538,6 +3833,7 @@ components:
   classic-shop:
     name: Classic shop
     summary: Sold the products of the first sellers before the storefront took over.
+    owner: storefront-team
     domain: storefront
     coverage:
       level: covered

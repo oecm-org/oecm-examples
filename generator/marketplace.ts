@@ -40,6 +40,8 @@ export function marketplace(): Model {
       'A fictional online marketplace where many sellers sell to customers on the web and in mobile apps. Twelve domains, from the storefront and the catalog to payments, fulfilment and shipping, talk over APIs and an event bus; most of it runs in one cloud account, the warehouses on premises. Large enough to show how a tool copes with a couple of hundred components.',
     revision: '2026-10-20',
     generator: { name: 'oecm-examples marketplace generator' },
+    // Whom Backstage names for what no team has claimed, such as the clusters.
+    formats: { backstage: { owner: 'group:default/platform-team' } },
     topics: Object.fromEntries(topics.map((name) => [topicId(name), { name }])),
     terms: Object.fromEntries(
       TERMS.map(({ id, topics, ...term }) => [
@@ -54,8 +56,26 @@ export function marketplace(): Model {
         },
       ]),
     ),
+    groups: Object.fromEntries([
+      ...DOMAINS.map(({ id, name }) => [
+        teamOf(id),
+        {
+          name: `${name} team`,
+          summary: `Builds and runs the ${name.toLowerCase()} domain.`,
+          kind: 'team',
+        },
+      ]),
+      [
+        'platform-team',
+        {
+          name: 'Platform team',
+          summary: 'Runs the cloud account, the clusters and the event bus for the others.',
+          kind: 'team',
+        },
+      ],
+    ]),
     domains: Object.fromEntries(
-      DOMAINS.map(({ id, name, description }) => [id, { name, description }]),
+      DOMAINS.map(({ id, name, description }) => [id, { name, owner: teamOf(id), description }]),
     ),
     environments: {
       production: { name: 'Production', kind: 'production' },
@@ -95,6 +115,7 @@ export function marketplace(): Model {
 
 const topicId = (name: string): string => `topic-${slug(name)}`;
 const repositoryOf = (domain: string): string => `${domain}-repository`;
+const teamOf = (domain: string): string => `${domain}-team`;
 const sourceOf = (domain: string): string => `${domain}-repository-source`;
 
 /** The ids of what every domain has besides its own parts. */
@@ -120,6 +141,7 @@ function parts() {
     components[id] = {
       name: all.name,
       summary: all.summary,
+      owner: all.domain && teamOf(all.domain),
       domain: all.domain,
       repositories: all.repositories,
       coverage: all.coverage ?? { level: 'partial' },
@@ -269,6 +291,7 @@ function parts() {
       {
         name: `${domain.name} back office`,
         summary: `Lets staff look after the ${domain.name.toLowerCase()} domain and records what they change.`,
+        owner: teamOf(domain.id),
         domain: domain.id,
         repositories: [repositoryOf(domain.id)],
       },

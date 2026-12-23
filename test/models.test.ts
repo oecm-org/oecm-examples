@@ -6,7 +6,7 @@ import { Parser } from '@asyncapi/parser';
 import { Validator } from '@seriousme/openapi-schema-validator';
 import { buildSchema } from 'graphql';
 import { parse } from 'yaml';
-import { coverage, coverageTable, fileOf, load, MODELS } from '../tools/views.ts';
+import { coverage, coverageTable, exportErrors, fileOf, load, MODELS } from '../tools/views.ts';
 
 /**
  * The views that a model has nothing for, on purpose: the library is a small system without events,
@@ -40,6 +40,11 @@ for (const model of MODELS)
         empty.map(([{ tool }]) => tool),
         EMPTY[model] ?? [],
       );
+    });
+
+    // Backstage, for example, refuses what has no owner, although it is in the file.
+    it('lacks nothing that a tool requires', async () => {
+      assert.deepEqual(await exportErrors(model), []);
     });
 
     it('describes its interfaces in valid documents', async () => {
