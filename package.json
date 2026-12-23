@@ -1,0 +1,26 @@
+{
+  "name": "oecm-examples",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Example models of the Open Enterprise Context Model (OECM), complete enough for every viewer.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "generate": "node generator/main.ts",
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc -p tsconfig.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}
