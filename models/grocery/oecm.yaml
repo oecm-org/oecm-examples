@@ -565,6 +565,7 @@ interactions:
     pattern: request-response
     documentation:
       - document: catalog-graphql
+        label: product
   gateway-routes-orders:
     source: api-gateway
     target: order-service

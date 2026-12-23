@@ -790,7 +790,9 @@ interactions:
     pattern: request-response
     documentation:
       - document: wallet-activity-graphql
-        label: wallets and activity
+        label: wallets
+      - document: wallet-activity-graphql
+        label: activity
   web-wallet-requests-quote:
     source: web-wallet
     target: api-gateway
@@ -853,7 +855,9 @@ interactions:
     pattern: request-response
     documentation:
       - document: wallet-activity-graphql
-        label: wallets and activity
+        label: wallets
+      - document: wallet-activity-graphql
+        label: activity
   gateway-routes-quote:
     source: api-gateway
     target: fx-quote-service

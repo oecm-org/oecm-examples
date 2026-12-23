@@ -21,6 +21,7 @@ interface Document {
 interface Contents {
   oecm: string;
   documents?: Record<string, Document>;
+  interactions?: Record<string, { documentation?: Array<{ document: string; label?: string }> }>;
 }
 const contentsOf = (model: string) => parse(readFileSync(fileOf(model), 'utf8')) as Contents;
 
@@ -48,6 +49,24 @@ for (const model of MODELS)
         if (problem) problems[id] = problem;
       }
       assert.deepEqual(problems, {});
+    });
+
+    // OECM has no member for a field of a GraphQL schema, so that the label names it.
+    it('says which field of a GraphQL schema each call asks for', () => {
+      const { documents = {}, interactions = {} } = contentsOf(model);
+      const unknown = Object.entries(interactions).flatMap(([id, { documentation = [] }]) =>
+        documentation.flatMap(({ document, label = '' }) => {
+          const { format, content = '' } = documents[document]!;
+          if (format !== 'graphql') return [];
+          const schema = buildSchema(content);
+          const fields = {
+            ...schema.getQueryType()?.getFields(),
+            ...schema.getMutationType()?.getFields(),
+          };
+          return label in fields ? [] : [`${id}: ${label || 'no label'}`];
+        }),
+      );
+      assert.deepEqual(unknown, []);
     });
 
     it('names nobody and no place that exists', () => {
