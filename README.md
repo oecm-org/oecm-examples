@@ -1,7 +1,7 @@
 # OECM examples
 
 Example models of the
-[Open Enterprise Context Model](https://github.com/apostx/open-enterprise-context-model) (OECM),
+[Open Enterprise Context Model](https://github.com/oecm-org/open-enterprise-context-model) (OECM),
 from a town library to a marketplace with more than two hundred components. Use them to try a
 tool, to see how something is written in OECM, or as test data. Every name and value in them is
 made up.
@@ -14,11 +14,11 @@ made up.
 | [marketplace](models/marketplace/oecm.yaml) | Many sellers, many customers: twelve domains with their services, databases, events and back offices.                       |        219 |
 
 The specification has
-[two more examples](https://github.com/apostx/open-enterprise-context-model/tree/main/examples).
+[two more examples](https://github.com/oecm-org/open-enterprise-context-model/tree/main/examples).
 
 ## What each tool gets
 
-[oecm-tools](https://github.com/apostx/oecm-tools) exports a model for other tools. The models are
+[oecm-tools](https://github.com/oecm-org/oecm-tools) exports a model for other tools. The models are
 complete enough to have something for each of them. The library is too small for events or GraphQL,
 so it also shows what a tool does with a model that has nothing for it.
 
@@ -50,7 +50,7 @@ Library, grocery and wallet are written by hand. The marketplace is generated fr
 The checks need oecm-tools, which is not on npm. They look for it in this directory and beside it:
 
 ```sh
-git clone https://github.com/apostx/oecm-tools ../oecm-tools
+git clone https://github.com/oecm-org/oecm-tools ../oecm-tools
 npm ci --prefix ../oecm-tools
 npm ci
 npm test
