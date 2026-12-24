@@ -33,7 +33,7 @@ async function oecmTools(): Promise<OecmTools> {
   const directory = places.find((place) => existsSync(join(place, 'packages/export/src/index.ts')));
   if (!directory)
     throw new Error(
-      `No oecm-tools in ${places.join(' or ')}. Clone https://github.com/apostx/oecm-tools there and run npm ci in it, or give its directory in OECM_TOOLS_DIR.`,
+      `No oecm-tools in ${places.join(' or ')}. Clone https://github.com/oecm-org/oecm-tools there and run npm ci in it, or give its directory in OECM_TOOLS_DIR.`,
     );
   const load = (path: string): Promise<unknown> =>
     import(pathToFileURL(join(directory, path)).href);
