@@ -41,6 +41,13 @@ so it also shows what a tool does with a model that has nothing for it.
 A tool for the same format shows the same: Redoc the APIs, Archi or another ArchiMate tool the
 elements.
 
+To look at the models without exporting them:
+
+- [DomainMap](https://github.com/oecm-org/domain-map) has them as its demos, also
+  [on the web](https://oecm-org.github.io/domain-map-demo/).
+- [OECM Prism](https://github.com/oecm-org/oecm-prism) runs DomainMap and the tools of the table in
+  Docker, and shows any of the models in all of them.
+
 ## Working on the models
 
 Library, grocery and wallet are written by hand. The marketplace is generated from the facts in
