@@ -43,8 +43,7 @@ elements.
 
 To look at the models without exporting them:
 
-- [DomainMap](https://github.com/oecm-org/domain-map) has them as its demos, also
-  [on the web](https://oecm-org.github.io/domain-map-demo/).
+- [DomainMap](https://github.com/oecm-org/domain-map) opens any of them in the browser, offline.
 - [OECM Prism](https://github.com/oecm-org/oecm-prism) runs DomainMap and the tools of the table in
   Docker, and shows any of the models in all of them.
 
