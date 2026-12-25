@@ -27,8 +27,8 @@ so it also shows what a tool does with a model that has nothing for it.
 | Tool                | Shows                  | grocery | library | marketplace | wallet |
 | ------------------- | ---------------------- | ------: | ------: | ----------: | -----: |
 | Structurizr, LikeC4 | relationships          |      34 |      10 |         664 |     73 |
-| Archi               | elements               |      72 |      19 |         754 |     96 |
-| Backstage           | entities               |      36 |       8 |         287 |     47 |
+| Archi               | elements               |      90 |      26 |         783 |    119 |
+| Backstage           | entities               |      41 |       9 |         371 |     58 |
 | Swagger UI          | APIs                   |       2 |       1 |          71 |      7 |
 | AsyncAPI            | documents              |       1 |       – |          12 |      2 |
 | GraphQL Voyager     | schemas                |       1 |       – |           1 |      1 |
